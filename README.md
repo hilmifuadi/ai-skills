@@ -21,6 +21,7 @@ cp -r ai-skills/compare-pc ~/.claude/skills/
 
 Lalu panggil dengan `@compare-pc` atau cukup minta Claude membandingkan spesifikasi PC/laptop.
 
+**Praktis** - cukup minta agent untuk "Pasang skill dari https://github.com/hilmifuadi/ai-skills"
 ## Lisensi
 
 [MIT](./LICENSE)
