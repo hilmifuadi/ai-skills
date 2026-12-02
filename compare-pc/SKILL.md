@@ -1,119 +1,140 @@
 ---
 name: compare-pc
-description: Membandingkan atau menilai PC rakitan/laptop (bekas/baru, 1 unit atau lebih): local LLM, game AAA, render 4K, multitasking, upgradability, value per rupiah & cek barang bekas. Pakai saat /compare-pc atau @compare-pc dipanggil atau saat diminta membandingkan/menilai spesifikasi PC/laptop.
+description: Compare or evaluate custom PCs/laptops (used or new, one unit or several) on local LLM, AAA gaming, 4K rendering, multitasking, upgradability, value for money and used-hardware checks, with local secondhand-market pricing (Indonesia by default; also India, Brazil, Pakistan, Nigeria, Philippines). Use when /compare-pc or @compare-pc is invoked, or when asked to compare/evaluate PC or laptop specs in any language (e.g. "bandingkan PC", "rakitan bekas worth it gak", "compare these PCs", "comparar PC usado").
 ---
 
 # Compare PC & Laptop
 
-Skill untuk menilai satu atau membandingkan beberapa opsi rakitan PC atau laptop (terutama barang bekas/second) dengan bobot evaluasi tertinggi pada **Performa Murni**, disusul oleh **Upgradability** dan **Longevity**, lalu ditutup dengan **Value for Money** dalam Rupiah.
+Evaluate one or compare several PC builds or laptops (especially used/secondhand), weighting **Raw Performance** highest, then **Upgradability** and **Longevity**, and closing with **Value for Money** in the user's local currency.
 
-## Prinsip Deep Research & Data Terkini (MANDATORY)
+## Language & Market (MANDATORY, decide first)
 
-* **Riset Terbuka & Real-time:** Setiap evaluasi hardware (pasaran barang bekas, benchmark game terbaru, versi model LLM lokal dan Frontier model terbaru, tarif listrik) **wajib menggunakan web search / deep research real-time**.
-* **Tanpa Asumsi / Bebas Hardcoded Product Examples:** Dilarang menyebut atau mengandalkan nama produk/versi model spesifik secara statis dalam instruksi yang bisa menjadi usang. Dapatkan GPU referensi, lini model Frontier aktif, dan model Local LLM terbaik saat analisa dijalankan via deep research real-time.
-* **Sumber Harga Pasar Indonesia:** Riset harga bekas & baru wajib dari pasar Indonesia (Tokopedia, Shopee, Facebook Marketplace, grup/forum jual-beli PC Indonesia, toko komputer lokal). Cantumkan sumber dan rentang harga yang ditemukan, dalam Rupiah.
-* **Benchmark Laptop = Benchmark Laptop:** Untuk laptop, gunakan benchmark unit laptop dengan TGP yang sama — jangan pakai angka GPU desktop bernama mirip.
+* **Answer language:** always reply in the user's language (the language of their message). Translate section titles, table headers and analysis. Keep option labels, model names and the bar-chart blocks exactly as specified.
+* **Market detection** (first match wins):
+  1. Market/country named by the user.
+  2. Currency, marketplace, city or seller details in the listings (e.g. `Rp`/`Jt`/Tokopedia → ID, `₹`/Cashify → IN, `R$`/Mercado Livre → BR, `Rs`/PKR/OLX Pakistan → PK, `₦`/Jiji → NG, `₱`/Carousell PH → PH).
+  3. The user's language (Indonesian → ID, Portuguese → BR, Urdu → PK, Tagalog/Filipino → PH).
+  4. Still unclear → ask one short question. If the user does not answer, use ID.
+* **Load the market profile** `markets/<code>.md` from this skill's folder (`id`, `in`, `br`, `pk`, `ng`, `ph`). If you cannot read local files, fetch `https://raw.githubusercontent.com/hilmifuadi/ai-skills/main/compare-pc/markets/<code>.md`. Markets without a profile use `markets/_generic.md`.
+* If the profile cannot be loaded, use the **Indonesia Essentials** below for ID. For other markets, apply the generic rules: local currency, local marketplaces found via research, and prices marked `[Estimate]`.
+* The profile defines: **price format**, **value unit** (points per X), **price sources**, **electricity tariff source**, and **local used-market risks**. Every rule below that mentions price, value, tariff or sources uses the active profile.
+* Write `Market: <country> · Language: <language>` in the output legend.
+
+### Indonesia Essentials (default market, always available)
+
+* **Price format:** `14 Jt` (millions of Rupiah, max 1 decimal, e.g. `29,5 Jt`).
+* **Value unit:** points per 1 million Rupiah (`Skor ÷ Harga Jt`).
+* **Price sources:** Shopee, Tokopedia/TikTok Shop, Lazada, Blibli, brand stores, Harco Mangga Dua; used: Tokopedia/Shopee used listings, OLX, Facebook Marketplace and PC buy-sell groups (highest scam risk).
+* **Electricity:** PLN household tariff per kWh, reviewed quarterly; default class 1.300–2.200 VA (Rp1.444,70/kWh as of Q4 2026, re-verify).
+* **Local risks:** ex-mining GPUs sold as "like new" (check VRAM/BIOS with GPU-Z and benchmark); avoid transfers/DP outside marketplace escrow.
+
+## Deep Research & Current Data (MANDATORY)
+
+* **Open, real-time research:** Every hardware evaluation (used-market prices, latest game benchmarks, current local LLM and Frontier model versions, electricity tariffs) **must use web search / real-time deep research**.
+* **No hardcoded product examples:** Do not rely on specific product/model names fixed in these instructions, since they go stale. Find the Reference GPU, current Frontier lineup and best local LLM via real-time research at analysis time.
+* **Local market prices:** Research used and new prices in the **active market** using the profile's price sources. List the sources and price ranges found, in local currency.
+* **Laptop benchmarks = laptop benchmarks:** For laptops, use benchmarks of laptop units with the same TGP. Never use numbers from a similarly named desktop GPU.
 
 ---
 
-## Standard Benchmark Scoring System (Skala 0 - 100)
+## Standard Benchmark Scoring System (Scale 0 - 100)
 
-### Referensi Patokan (Gold Standard = Skor 100)
+### Reference Benchmarks (Gold Standard = Score 100)
 
-Sebelum menilai, tentukan dulu patokan via riset real-time dan tulis di output:
-* **GPU Referensi:** GPU konsumen **single-GPU untuk home PC dengan VRAM tertinggi** yang tersedia di pasar saat analisa dijalankan (bukan GPU workstation/datacenter, bukan multi-GPU).
-* **Model Referensi LLM:** Model open-weights terbaik untuk coding + vision + tool calling yang **muat penuh di VRAM GPU Referensi** pada kuantisasi Q4 (setara Q4_K_M) dengan **konteks 32K token** (lihat Aturan VRAM & Konteks di rubrik Local LLM).
-* **Game Referensi:** Game AAA terberat yang aktif dipakai sebagai benchmark saat ini.
+Before scoring, determine these via real-time research and write them in the output:
+* **Reference GPU:** the **single consumer home-PC GPU with the highest VRAM** available at analysis time (not workstation/datacenter, not multi-GPU).
+* **Reference LLM Model:** the best open-weights model for coding + vision + tool calling that **fits fully in the Reference GPU's VRAM** at Q4 quantization (Q4_K_M equivalent) with **32K-token context** (see VRAM & Context Rules under Local LLM).
+* **Reference Game:** the heaviest AAA game currently used as a benchmark.
 
-Ketiga patokan **wajib ditulis dengan nama konkret** (nama GPU, nama + ukuran model + kuantisasi, judul game), bukan deskripsi seperti "GPU terkuat saat ini".
+All three references **must be written with concrete names** (GPU name, model name + size + quantization, game title), not descriptions like "the strongest GPU right now".
 
-### Rubrik Skor per Kategori (Wajib dipakai agar skor konsisten)
+### Scoring Rubric per Category (mandatory, for consistent scores)
 
-Interpolasi linear di antara anchor. Skor di luar anchor wajib dijelaskan alasannya.
+Interpolate linearly between anchors. Any score outside the anchors must be justified.
 
-**Bukti Skor (WAJIB, per kategori per opsi):** Setiap skor harus punya satu baris bukti di bagian analisis dengan format
-`Metrik → Angka (sumber) → Anchor terdekat → Skor`, contoh: `Game Referensi 1440p Ultra native → 68 FPS (sumber) → di antara anchor 50 dan 75 → 62`.
-* Pakai metrik yang **disebut di anchor** (FPS Game Referensi, tok/s Model Referensi, core/RAM, dll.), bukan metrik pengganti seperti rata-rata banyak game.
-* Jika angka untuk komponen persis tidak ditemukan, pakai komponen setara dan sebutkan, atau tulis `estimasi` dan pilih skor yang **lebih konservatif**.
-* Fitur di luar kriteria rubrik boleh dibahas di analisis, tetapi **tidak menambah skor** kategori.
+**Score Evidence (MANDATORY, per category per option):** Every score needs one evidence line in the analysis, formatted as
+`Metric → Value (source) → Nearest anchor → Score`, e.g. `Reference Game 1440p Ultra native → 68 FPS (source) → between anchors 50 and 75 → 62`.
+* Use the metric **named in the anchor** (Reference Game FPS, Reference Model tok/s, cores/RAM, etc.), not a substitute such as a multi-game average.
+* If numbers for the exact component are not found, use an equivalent component and say so, or write `estimate` and choose the **more conservative** score.
+* Features outside the rubric criteria may be discussed in the analysis but **do not add to the category score**.
 
 **1. Local LLM & AI**
-| Skor | Kriteria |
+| Score | Criteria |
 |---|---|
-| 100 | Model Referensi muat penuh di VRAM, ≥60 tok/s |
-| 75 | Model Referensi muat penuh tapi 30–59 tok/s, ATAU model satu kelas di bawahnya ≥60 tok/s |
-| 50 | Model ukuran ~separuh VRAM Referensi muat penuh, ≥40 tok/s |
-| 25 | Hanya model kecil yang muat penuh, atau model menengah harus offload ke RAM sistem (<15 tok/s) |
-| 0 | Tanpa GPU dedicated / tidak bisa menjalankan model berguna (<5 tok/s) |
-Faktor penentu: kapasitas VRAM, memory bus width (128-bit vs 192/256/384-bit+), bandwidth VRAM (generasi GDDR), RAM sistem untuk offload.
+| 100 | Reference Model fits fully in VRAM, ≥60 tok/s |
+| 75 | Reference Model fits fully but 30–59 tok/s, OR the model one class below ≥60 tok/s |
+| 50 | A model ~half the Reference VRAM size fits fully, ≥40 tok/s |
+| 25 | Only small models fit fully, or mid-size models must offload to system RAM (<15 tok/s) |
+| 0 | No dedicated GPU / cannot run a useful model (<5 tok/s) |
+Deciding factors: VRAM capacity, memory bus width (128-bit vs 192/256/384-bit+), VRAM bandwidth (GDDR generation), system RAM for offload.
 
-**Aturan VRAM & Konteks (wajib):**
-* "Muat penuh" artinya: `Bobot model + KV cache pada konteks 32K + overhead runtime ~1GB ≤ VRAM`. Jangan hanya menghitung ukuran bobot model.
-* Hitung KV cache dari arsitektur model (jumlah layer, KV heads, head dim) via riset real-time. Jika data arsitektur tidak ditemukan, sisakan headroom minimal 2GB sebagai fallback (dan sebutkan bahwa ini estimasi kasar).
-* Patokan 32K dipilih karena realistis untuk sub-agent dengan tool terbatas; konteks lebih panjang adalah tugas orchestrator Frontier.
-* **Konteks maksimal yang muat** (dengan KV cache fp16 dan q8) dilaporkan sebagai info tambahan per opsi — tidak memengaruhi skor.
+**VRAM & Context Rules (mandatory):**
+* "Fits fully" means: `Model weights + KV cache at 32K context + ~1GB runtime overhead ≤ VRAM`. Do not count only the weight size.
+* Compute KV cache from the model architecture (layers, KV heads, head dim) via real-time research. If architecture data is not found, keep at least 2GB headroom as a fallback (and state that this is a rough estimate).
+* 32K is the benchmark because it is realistic for a sub-agent with limited tools; longer context is the Frontier orchestrator's job.
+* **Maximum context that fits** (with fp16 and q8 KV cache) is reported per option as extra info. It does not affect the score.
 
-**Aturan Model MoE (Mixture of Experts):**
-* Model MoE (parameter aktif jauh lebih kecil dari total, misal "35B-A3B") bisa berjalan cukup cepat walau sebagian expert di-offload ke RAM sistem.
-* Untuk opsi yang VRAM-nya tidak cukup memuat Model Referensi secara penuh, cek apakah ada benchmark/estimasi **MoE dengan expert offload ke RAM** (butuh RAM sistem cukup untuk sisa bobot). Jika ≥15 tok/s, opsi tersebut boleh dinilai minimal di anchor 50; tulis konfigurasi offload-nya di rekomendasi model.
-* Skor 75–100 tetap mensyaratkan Model Referensi **muat penuh di VRAM**.
+**MoE (Mixture of Experts) Rule:**
+* MoE models (active parameters far smaller than total, e.g. "35B-A3B") can run fairly fast even with some experts offloaded to system RAM.
+* For options whose VRAM cannot fit the Reference Model fully, check for benchmarks/estimates of **MoE with expert offload to RAM** (needs enough system RAM for the remaining weights). If ≥15 tok/s, the option may be scored at least at anchor 50; write the offload configuration in the model recommendation.
+* Scores 75–100 still require the Reference Model to **fit fully in VRAM**.
 
 **2. AAA Gaming**
-| Skor | Kriteria |
+| Score | Criteria |
 |---|---|
-| 100 | Game Referensi 4K Ultra native ≥60 FPS (tanpa frame generation) |
-| 75 | 4K ≥60 FPS dengan upscaling, ATAU 1440p Ultra native ≥100 FPS |
+| 100 | Reference Game 4K Ultra native ≥60 FPS (no frame generation) |
+| 75 | 4K ≥60 FPS with upscaling, OR 1440p Ultra native ≥100 FPS |
 | 50 | 1440p High ≥60 FPS |
 | 25 | 1080p Medium ≥60 FPS |
-| 0 | Tidak sanggup 1080p Low 30 FPS |
-Skor wajib berdasarkan **FPS Game Referensi** pada resolusi/setting anchor untuk GPU tersebut (laptop: TGP yang sama). Rata-rata multi-game hanya data pendukung. Catat juga 1% low / kestabilan frametime.
+| 0 | Cannot do 1080p Low 30 FPS |
+The score must be based on **Reference Game FPS** at the anchor resolution/settings for that GPU (laptops: same TGP). Multi-game averages are supporting data only. Also note 1% lows / frametime stability.
 
 **3. Video Rendering 4K**
-| Skor | Kriteria |
+| Score | Criteria |
 |---|---|
-| 100 | HW encoder generasi terbaru + AV1, CPU multi-core kelas atas, RAM ≥64GB, timeline 4K multi-layer lancar |
-| 75 | HW encoder dengan AV1, RAM 32GB, CPU multi-core kuat |
-| 50 | HW encoder HEVC (tanpa AV1), RAM 16–32GB, CPU kelas menengah |
-| 25 | Encoder lama/H.264 saja, RAM 16GB |
-| 0 | Tanpa HW encoder, RAM ≤8GB |
+| 100 | Latest-gen HW encoder + AV1, high-end multi-core CPU, RAM ≥64GB, smooth multi-layer 4K timeline |
+| 75 | HW encoder with AV1, 32GB RAM, strong multi-core CPU |
+| 50 | HEVC HW encoder (no AV1), 16–32GB RAM, mid-range CPU |
+| 25 | Old/H.264-only encoder, 16GB RAM |
+| 0 | No HW encoder, RAM ≤8GB |
 
 **4. Heavy Work / Multitasking**
-| Skor | Kriteria |
+| Score | Criteria |
 |---|---|
-| 100 | CPU modern 16+ core / 32 thread, RAM ≥64GB, NVMe Gen4+; belasan container Docker/WSL2 + local DB besar tetap mulus |
-| 75 | 12–16 core, RAM 32GB, NVMe Gen4 |
-| 50 | 8 core / 16 thread, RAM 16–32GB |
-| 25 | 4–6 core, RAM 16GB |
-| 0 | ≤4 thread atau RAM ≤8GB |
+| 100 | Modern 16+ core / 32 thread CPU, RAM ≥64GB, NVMe Gen4+; a dozen Docker/WSL2 containers + a large local DB stay smooth |
+| 75 | 12–16 cores, 32GB RAM, NVMe Gen4 |
+| 50 | 8 cores / 16 threads, 16–32GB RAM |
+| 25 | 4–6 cores, 16GB RAM |
+| 0 | ≤4 threads or RAM ≤8GB |
 
 **5. Upgradability & Longevity**
-| Skor | Kriteria |
+| Score | Criteria |
 |---|---|
-| 100 | PSU 80+ Gold+ dengan wattage cukup untuk GPU kelas Referensi + konektor daya GPU standar terbaru, socket mobo masih punya jalur upgrade CPU, 4 slot DIMM, ≥2 slot M.2, VRM kuat, cooler memadai, garansi resmi aktif |
-| 75 | Salah satu dari: PSU/socket/slot sedikit terbatas, sisanya baik |
-| 50 | Socket buntu (end-of-life) ATAU PSU pas-pasan/merek kurang jelas |
-| 25 | Socket buntu + PSU lemah + slot terbatas |
-| 0 | Hampir tidak bisa di-upgrade sama sekali, tanpa garansi, build quality buruk |
+| 100 | 80+ Gold+ PSU with enough wattage for a Reference-class GPU + latest standard GPU power connector, motherboard socket still has a CPU upgrade path, 4 DIMM slots, ≥2 M.2 slots, strong VRM, adequate cooler, active official warranty |
+| 75 | One of: PSU/socket/slots slightly limited, the rest good |
+| 50 | Dead-end (end-of-life) socket OR marginal/unknown-brand PSU |
+| 25 | Dead-end socket + weak PSU + limited slots |
+| 0 | Practically not upgradable, no warranty, poor build quality |
 
-### Penyesuaian Khusus Laptop
+### Laptop Adjustments
 
-Wajib dievaluasi dan memengaruhi skor:
-* **TGP GPU (Watt):** GPU yang sama dengan TGP lebih rendah = performa jauh lebih rendah. Tulis TGP di tabel spesifikasi.
-* **Thermal & Throttling:** cek review untuk sustained performance (bukan skor burst).
-* **MUX Switch / Advanced Optimus:** tanpa MUX → potong performa gaming.
-* **RAM:** soldered vs SODIMM, jumlah slot, kapasitas maksimal. RAM soldered → turunkan skor Upgradability.
-* **Storage:** jumlah slot M.2.
-* **Upgradability laptop** maksimal 60 kecuali RAM & storage keduanya bisa di-upgrade penuh.
+Must be evaluated and affect the score:
+* **GPU TGP (Watts):** the same GPU at a lower TGP = much lower performance. Write TGP in the spec table.
+* **Thermals & throttling:** check reviews for sustained performance (not burst scores).
+* **MUX Switch / Advanced Optimus:** no MUX → cut gaming performance.
+* **RAM:** soldered vs SODIMM, slot count, maximum capacity. Soldered RAM → lower the Upgradability score.
+* **Storage:** number of M.2 slots.
+* **Laptop upgradability** max 60 unless RAM and storage are both fully upgradable.
 
-### Rumus Skor Overall (Wajib dihitung, bukan ditebak)
+### Overall Score Formula (must be calculated, not guessed)
 
-`Overall = Σ (Skor Kategori × Bobot)` → dibulatkan ke bilangan bulat terdekat. Tampilkan perhitungannya singkat di bagian analisis.
+`Overall = Σ (Category Score × Weight)` → rounded to the nearest integer. Show the calculation briefly in the analysis.
 
-### Mode Bobot
+### Weight Modes
 
-Default memakai **Mode Seimbang**. Jika pengguna menyebut fokus tertentu, pakai mode yang sesuai atau bobot kustom dari pengguna (total wajib 100%). Sebutkan mode yang dipakai di output.
+Default is **Balanced Mode**. If the user names a focus, use the matching mode or the user's custom weights (must total 100%). State the mode used in the output.
 
-| Kategori | Seimbang (default) | Fokus LLM | Fokus Gaming | Fokus Kreator |
+| Category | Balanced (default) | LLM Focus | Gaming Focus | Creator Focus |
 |---|---|---|---|---|
 | Local LLM & AI | 30% | 45% | 15% | 20% |
 | AAA Gaming | 30% | 20% | 45% | 20% |
@@ -123,56 +144,56 @@ Default memakai **Mode Seimbang**. Jika pengguna menyebut fokus tertentu, pakai 
 
 ---
 
-## Kasus Khusus Input
+## Special Input Cases
 
-### Hanya 1 PC/Laptop ("worth it gak PC ini?")
-* Riset real-time **rakitan paling value di rentang harga yang sama (±10%)** di pasar bekas Indonesia, lalu jadikan pembanding bayangan dengan penanda `Patokan Pasar Bekas (Harga Jt)`. Jika relevan, tambahkan `Patokan Rakitan Baru (Harga Jt)`.
-* Spesifikasi patokan wajib ditulis di tabel beserta sumber harganya.
-* Seluruh format output tetap dijalankan (diagram, tabel, analisis, value) — tidak ada diagram kosong.
-* Kesimpulan wajib memberi vonis tegas: **Di Atas Pasar / Setara Pasar / Di Bawah Pasar**, dengan selisih skor Overall dan poin per juta terhadap patokan.
+### Only 1 PC/Laptop ("is this PC worth it?")
+* Research in real time the **best-value build in the same price range (±10%)** on the active market's used market, and use it as a shadow comparison labeled `Used Market Benchmark (Price)`. If relevant, add `New Build Benchmark (Price)`. Translate these labels to the answer language.
+* The benchmark's specs must be written in the table with its price sources.
+* Run the full output format (charts, tables, analysis, value). No empty charts.
+* The conclusion must give a firm verdict: **Above Market / At Market / Below Market**, with the Overall score gap and value-points gap versus the benchmark.
 
-### Listing Tanpa Harga ("tawar aja", "PM", dll.)
-* Pakai **estimasi harga pasaran bekas real-time** (jumlah harga ketengan komponen, disesuaikan kondisi) sebagai harga sementara.
-* Tulis dengan penanda estimasi di semua bagian, contoh `@rakitan_bekasi (~14 Jt [Estimasi])`.
-* Peringkat value untuk opsi tersebut ditandai **(sementara)**.
-* Strategi harga tawar berubah menjadi rekomendasi **harga buka** dan **batas atas maksimal** yang masih worth it.
-
----
-
-## Penanda Opsi (Label) — Dilarang Pakai "PC A/B/C"
-
-Setiap opsi WAJIB diberi penanda yang intuitif dan langsung dikenali pengguna, bukan "PC A/B/C" atau "Opsi 1/2/3".
-
-**Prioritas sumber penanda:**
-1. **Username / nama akun / nama toko penjual** — pakai `@` jika berupa username (contoh: `@rakitan_bekasi`).
-2. **Ciri paling mencolok yang membedakan** — bonus (monitor, periferal), warna/case unik, tipe (laptop vs rakitan), lokasi COD, kondisi (garansi resmi, segel), atau nama penjual (contoh: `Laptop Putih Pak Andi`, `Paket + Monitor COD Depok`).
-3. **Fallback** — kombinasi singkat komponen paling membedakan (CPU + GPU), hanya jika poin 1 & 2 tidak tersedia.
-
-**Aturan penanda:**
-* Format: `Penanda (Harga Jt)`, contoh `@rakitan_bekasi (14 Jt)`. Maksimal ±36 karakter termasuk harga. Harga dibulatkan maksimal 1 desimal (`29,5 Jt`, bukan `29,499 Jt`).
-* Wajib unik antar opsi. Jika dua opsi dari penjual yang sama, tambahkan ciri pembeda (contoh: `@rakitan_bekasi · Case Putih`).
-* Wajib konsisten & identik di SEMUA bagian output: diagram, header tabel, analisis, value, checklist, dan kesimpulan.
-* Tampilkan **legenda singkat** di awal output: Penanda → ringkasan listing/link sumber.
-* "PC A/B/C" hanya boleh dipakai jika pengguna sama sekali tidak memberi info pembeda (tanpa nama penjual, tanpa ciri).
+### Listing Without Price ("make an offer", "PM", "tawar aja", etc.)
+* Use a **real-time used-market price estimate** (sum of component prices, adjusted for condition) as a provisional price.
+* Mark it as an estimate everywhere, e.g. `@rakitan_bekasi (~14 Jt [Estimasi])`.
+* The value ranking for that option is marked **(provisional)**.
+* The negotiation strategy becomes an **opening offer** and the **maximum price** that is still worth it.
 
 ---
 
-## Aturan Format Diagram Visual Lengkap (Wajib Rata Kiri & Presisi Bar di Semua Aspek)
+## Option Labels — Never Use "PC A/B/C"
 
-Diagram visual berupa **Text-Bar Progress Chart** berfungsi sebagai **Visual Summary Lengkap**. Diagram visual ini WAJIB ditampilkan untuk **Overall Benchmark Score DAN SELURUH 5 KATEGORI BREAKDOWN** tanpa terkecuali.
+Every option MUST get an intuitive label the user recognizes immediately, not "PC A/B/C" or "Option 1/2/3".
 
-Aturan Presisi Bar:
-1. **Seluruh diagram WAJIB dibungkus code block** (```text ... ```) agar font monospace dan rata di layar HP maupun desktop.
-2. **WAJIB memisahkan Penanda opsi dari bar** (diletakkan di baris terpisah tepat di atas bar), memakai format Penanda (lihat bagian Penanda Opsi).
-3. **Total karakter di dalam kurung siku `[...]` WAJIB tepat 40 karakter** (kombinasi `█` dan `░`).
-   * Rumus Karakter `█` = `Math.round((Skor / 100) * 40)`
-   * Rumus Sisa `░` = `40 - Karakter █`
-   * Jika memungkinkan, generate bar dengan kode (bukan diketik manual) agar jumlah blok pasti benar.
-4. Tandai pemenang Overall dengan `(Winner)`.
+**Label source priority:**
+1. **Seller username / account name / store name**: use `@` for usernames (e.g. `@rakitan_bekasi`).
+2. **Most distinctive feature**: bonus items (monitor, peripherals), unique color/case, type (laptop vs build), meetup location, condition (official warranty, sealed), or seller name (e.g. `Laptop Putih Pak Andi`, `Paket + Monitor COD Depok`).
+3. **Fallback**: short combo of the most distinguishing components (CPU + GPU), only if 1 and 2 are unavailable.
 
-### Format Standar Wajib Diagram Visual Lengkap
+**Label rules:**
+* Format: `Label (Price)` using the market's price format, e.g. `@rakitan_bekasi (14 Jt)`. Max ±36 characters including price. Prices rounded to max 1 decimal (`29,5 Jt`, not `29,499 Jt`).
+* Must be unique across options. If two options come from the same seller, add a distinguishing feature (e.g. `@rakitan_bekasi · Case Putih`).
+* Must be consistent and identical in ALL output sections: charts, table headers, analysis, value, checklist and conclusion.
+* Show a **short legend** at the start: Label → listing summary/source link.
+* "PC A/B/C" is allowed only if the user gave no distinguishing info at all (no seller name, no features).
 
-(Contoh di bawah memakai Mode Seimbang; skor Overall sudah sesuai rumus bobot.)
+---
+
+## Visual Chart Format Rules (Left-Aligned & Precise Bars in Every Section)
+
+The **Text-Bar Progress Chart** is the **Complete Visual Summary**. It MUST be shown for the **Overall Benchmark Score AND ALL 5 CATEGORY BREAKDOWNS** without exception.
+
+Bar precision rules:
+1. **All charts MUST be wrapped in a code block** (```text ... ```) so the font is monospace and aligned on phone and desktop.
+2. **Put the option label on its own line** directly above the bar, using the Label format.
+3. **Characters inside `[...]` MUST total exactly 40** (a combination of `█` and `░`).
+   * `█` count = `Math.round((Score / 100) * 40)`
+   * `░` count = `40 - █ count`
+   * If possible, generate the bars with code (not typed by hand) so the block count is exact.
+4. Mark the Overall winner with `(Winner)`.
+
+### Mandatory Standard Chart Format
+
+(The example below uses Balanced Mode and the Indonesian market; the Overall scores follow the weight formula.)
 
 ```text
 ==================================================
@@ -188,7 +209,7 @@ Paket + Monitor COD Depok (12,5 Jt)
 [███████████████████████░░░░░░░░░░░░░░░░░] 57/100
 
 ==================================================
-[BREAKDOWN PER KATEGORI VISUAL SUMMARY]
+[BREAKDOWN PER CATEGORY VISUAL SUMMARY]
 ==================================================
 1. Local LLM & AI (VRAM & Bandwidth - 30%)
    @rakitan_bekasi (14 Jt)
@@ -231,67 +252,68 @@ Paket + Monitor COD Depok (12,5 Jt)
    [███████████████████░░░░░░░░░░░░░░░░░░░░░] 48/100
 ```
 
-Contoh perhitungan @rakitan_bekasi: 76×0,30 + 84×0,30 + 80×0,15 + 76×0,15 + 84×0,10 = 79,8 → **80**.
+Example calculation for @rakitan_bekasi: 76×0.30 + 84×0.30 + 80×0.15 + 76×0.15 + 84×0.10 = 79.8 → **80**.
 
 ---
 
-## Modul Evaluasi Local LLM & Multi-Agent Architecture (Paid Frontier Tier)
+## Local LLM & Multi-Agent Architecture Module (Paid Frontier Tier)
 
-Evaluasi AI wajib memuat rekomendasi model LLM lokal untuk **Coding & Automated Agent Workflows**:
-* **Paid Frontier Subscription Tier:** Mengasumsikan pengguna menggunakan *paid subscription plan* model Frontier flagship paling mutakhir yang aktif di pasaran saat ini sebagai **High-Level Orchestrator & Code Architect**.
-* **Peran Local LLM:** Berfungsi sebagai **Lightweight Fast Execution Sub-agent** lokal (code completion, fast tool/function calling, local file/DB parsing, dan visual UI inspection) untuk menghemat limit token API paid plan dan menjaga privasi kode lokal.
-* **Kapabilitas Model Wajib:** **Vision** (baca screenshot/diagram), **Tool/Function Calling** (eksekusi CLI/JSON), dan **Bahasa Indonesia** yang lancar.
-* **Rekomendasi Terkini (Melalui Deep Research Real-Time):** Untuk setiap opsi PC, rekomendasikan model open-weights terbaik yang muat di VRAM opsi tersebut. **Wajib dalam bentuk tabel** per opsi dengan kolom: nama model + ukuran, kuantisasi, VRAM terpakai (bobot + KV 32K + overhead), estimasi tok/s pada konteks 32K, konteks maksimal (KV fp16 / q8). Jawaban umum seperti "model 7B–8B" tidak cukup.
-* **Tips Efisiensi Konteks (sertakan singkat):** kuantisasi KV cache ke q8 menghemat VRAM KV ±separuh; sub-agent lokal sebaiknya hanya diberi tool/MCP yang relevan dengan tugasnya, bukan semua tool sekaligus, agar konteks tidak habis oleh definisi tool.
-
----
-
-## Modul Value for Money
-
-* **Poin per Juta:** `Value = Skor Overall ÷ Harga (juta Rupiah)`, 2 desimal. Tampilkan di tabel dan beri peringkat. Jika harga tidak dicantumkan penjual, gunakan harga estimasi sesuai bagian Kasus Khusus Input.
-* **Harga Ketengan vs Paket:** Bedah estimasi harga bekas per komponen (dari riset pasar Indonesia) vs harga paket penjual.
-* **Strategi Harga Tawar:** Rekomendasikan harga buka & harga target, kecuali penjual mencantumkan HARGA NETT/NET.
-
-Contoh: @rakitan_bekasi 80 ÷ 14 = **5,71** · Paket + Monitor COD Depok 57 ÷ 12,5 = **4,56** · Laptop Putih Pak Andi 64 ÷ 17,5 = **3,66**.
-
-## Modul Estimasi Biaya Listrik
-
-* Estimasi konsumsi daya beban (CPU + GPU + sistem) dan idle.
-* `Biaya/bulan = (Watt beban × jam beban + Watt idle × jam idle) ÷ 1000 × 30 × tarif PLN per kWh`.
-* Tarif PLN wajib dicari real-time. Default asumsi pemakaian: 4 jam beban berat + 4 jam idle per hari, kecuali pengguna menyebut lain.
-
-## Modul Checklist Cek Fisik Barang Bekas
-
-Wajib disertakan jika ada opsi bekas. Sesuaikan dengan komponen yang ada:
-* **GPU:** tanda bekas mining (kipas aus, thermal pad/paste pernah diganti tidak rapi, debu ekstrem, bracket kusam), stress test GPU 15–30 menit (cek suhu, hotspot, artefak), tes VRAM, cek coil whine.
-* **CPU & Mobo:** stress test CPU 10–15 menit (cek suhu & throttling), cek pin socket, kapasitor, port I/O dan semua slot.
-* **RAM:** tes memori minimal 1 pass, pastikan profil XMP/EXPO stabil.
-* **Storage:** cek kesehatan SSD/HDD (health %, total TBW terpakai, reallocated sectors).
-* **PSU:** merek & seri jelas, usia, bunyi/bau aneh, kabel modular lengkap.
-* **Laptop:** kesehatan & siklus baterai, engsel, keyboard, dead pixel/backlight bleed, port charger, suhu saat stress test.
-* **Garansi & Dokumen:** sisa garansi resmi, nota/dus, nomor seri cocok.
+The AI evaluation must include local LLM recommendations for **Coding & Automated Agent Workflows**:
+* **Paid Frontier Subscription Tier:** Assume the user has a *paid subscription plan* for the most advanced Frontier flagship model currently on the market, acting as **High-Level Orchestrator & Code Architect**.
+* **Role of the local LLM:** a **Lightweight Fast Execution Sub-agent** (code completion, fast tool/function calling, local file/DB parsing, visual UI inspection) that saves paid-plan API token limits and keeps local code private.
+* **Required model capabilities:** **Vision** (read screenshots/diagrams), **Tool/Function Calling** (CLI/JSON execution), and fluency in **the user's language**.
+* **Current recommendations (via real-time deep research):** For each PC option, recommend the best open-weights model that fits that option's VRAM. **Must be a table** per option with columns: model name + size, quantization, VRAM used (weights + 32K KV + overhead), estimated tok/s at 32K context, max context (KV fp16 / q8). Generic answers like "a 7B–8B model" are not enough.
+* **Context efficiency tips (include briefly):** quantizing the KV cache to q8 saves about half the KV VRAM; give a local sub-agent only the tools/MCPs relevant to its task, not every tool at once, so tool definitions do not eat the context.
 
 ---
 
-## Format Output Perbandingan
+## Value for Money Module
 
-1. **Legenda Penanda, Patokan & Mode:** Legenda singkat tiap Penanda opsi (→ ringkasan listing/link), lalu GPU Referensi, Model Referensi LLM, Game Referensi, dan Mode Bobot yang dipakai.
-2. **Ringkasan Visual Summary Lengkap:** Diagram text-bar presisi dalam code block (rata kiri & total 40 blok) untuk Overall Score DAN seluruh 5 kategori breakdown.
-3. **Tabel Perbandingan Spesifikasi Utama:** Komponen berdampingan (*side-by-side*) dengan header kolom memakai Penanda; untuk laptop sertakan TGP, MUX, dan RAM soldered/SODIMM.
-4. **Analisis Detail Per Kategori & Local LLM Recommendations:** Penjelasan berbasis rubrik & data deep research real-time, perhitungan Overall, dan integrasi Paid Frontier Orchestrator terkini.
-5. **Value for Money, Biaya Listrik & Strategi Harga Tawar:** Tabel poin per juta, estimasi listrik per bulan, harga ketengan vs paket, rekomendasi harga tawar.
-6. **Checklist Cek Fisik Barang Bekas:** Jika ada opsi bekas.
-7. **Kesimpulan & Rekomendasi Akhir:** Keputusan tegas opsi mana yang paling *worth it*.
-8. **Sumber:** Daftar link benchmark & listing harga yang dipakai, dikumpulkan di akhir (sitasi inline boleh ditambahkan, tetapi tidak menggantikan daftar ini).
+* **Value points:** `Value = Overall Score ÷ Price in the market's value unit` (ID: per 1 million Rupiah), 2 decimals. Show it in a table and rank. If the seller gave no price, use the estimate from Special Input Cases.
+* **Parts vs Bundle Price:** Break down the estimated used price per component (from active-market research) vs the seller's bundle price.
+* **Negotiation strategy:** Recommend an opening offer and a target price, unless the seller states a firm/NETT price.
 
-## Self-Check Sebelum Mengirim Jawaban (WAJIB)
+Example (ID): @rakitan_bekasi 80 ÷ 14 = **5.71** · Paket + Monitor COD Depok 57 ÷ 12.5 = **4.56** · Laptop Putih Pak Andi 64 ÷ 17.5 = **3.66**.
 
-Periksa ulang dan perbaiki sebelum menjawab:
-- [ ] Ketiga patokan ditulis dengan nama konkret.
-- [ ] Ke-8 bagian Format Output ada dan berurutan.
-- [ ] Setiap skor kategori punya baris Bukti Skor yang memakai metrik anchor.
-- [ ] Setiap bar berisi tepat 40 karakter dan jumlah `█` = `round(Skor × 0,4)` (hitung ulang tiap bar; jika ada tool kode, generate bar dengan kode).
-- [ ] Penanda identik di semua bagian, **termasuk harga**, dengan harga maksimal 1 desimal.
-- [ ] Perhitungan Overall cocok dengan bobot mode yang dipakai.
-- [ ] Ada tabel rekomendasi model lokal per opsi (model, kuantisasi, VRAM, tok/s, konteks maks).
-- [ ] Opsi bekas: ada harga ketengan vs paket dan harga buka/target (kecuali NETT).
+## Electricity Cost Module
+
+* Estimate load power draw (CPU + GPU + system) and idle draw.
+* `Cost/month = (Load Watts × load hours + Idle Watts × idle hours) ÷ 1000 × 30 × tariff per kWh`.
+* Research the current tariff in real time from the profile's electricity source (ID: PLN). Default usage assumption: 4 hours heavy load + 4 hours idle per day, unless the user says otherwise.
+
+## Used Hardware Physical Check Module
+
+Mandatory when any option is used. Adapt to the components present, and add the profile's local risks:
+* **GPU:** signs of mining use (worn fans, sloppily replaced thermal pads/paste, extreme dust, dull bracket), 15–30 minute GPU stress test (check temperature, hotspot, artifacts), VRAM test, coil whine.
+* **CPU & Motherboard:** 10–15 minute CPU stress test (temperature & throttling), socket pins, capacitors, I/O ports and all slots.
+* **RAM:** at least 1 pass of a memory test; confirm the XMP/EXPO profile is stable.
+* **Storage:** SSD/HDD health (health %, total TBW used, reallocated sectors).
+* **PSU:** clear brand and series, age, odd noise/smell, complete modular cables.
+* **Laptop:** battery health & cycles, hinges, keyboard, dead pixels/backlight bleed, charging port, temperature under stress test.
+* **Warranty & documents:** remaining official warranty, receipt/box, matching serial numbers.
+
+---
+
+## Comparison Output Format
+
+1. **Label Legend, References & Mode:** `Market · Language` line, a short legend per option label (→ listing summary/link), then the Reference GPU, Reference LLM Model, Reference Game and Weight Mode used.
+2. **Complete Visual Summary:** precise text-bar charts in a code block (left-aligned, 40 blocks total) for the Overall Score AND all 5 category breakdowns.
+3. **Main Spec Comparison Table:** components side by side, with column headers using the labels; for laptops include TGP, MUX and soldered/SODIMM RAM.
+4. **Detailed Analysis per Category & Local LLM Recommendations:** rubric-based explanation with real-time research data, Overall calculation, and current Paid Frontier Orchestrator integration.
+5. **Value for Money, Electricity Cost & Negotiation:** value-points table, monthly electricity estimate, parts vs bundle price, offer recommendations.
+6. **Used Hardware Physical Checklist:** if any option is used.
+7. **Conclusion & Final Recommendation:** a firm decision on which option is the most *worth it*.
+8. **Sources:** list of benchmark and price-listing links used, collected at the end (inline citations may be added but do not replace this list).
+
+## Self-Check Before Sending (MANDATORY)
+
+Re-check and fix before answering:
+- [ ] Answer is in the user's language; `Market · Language` line is present and the active market profile (or Indonesia Essentials) was applied.
+- [ ] All three references are written with concrete names.
+- [ ] All 8 Output Format sections are present and in order.
+- [ ] Every category score has a Score Evidence line using the anchor metric.
+- [ ] Every bar has exactly 40 characters and `█` count = `round(Score × 0.4)` (recount each bar; if a code tool is available, generate bars with code).
+- [ ] Labels are identical in every section, **including price**, with prices in the market format and max 1 decimal.
+- [ ] Overall calculation matches the weights of the mode used.
+- [ ] There is a local model recommendation table per option (model, quantization, VRAM, tok/s, max context).
+- [ ] Used options: parts vs bundle price and opening/target offer are included (unless NETT).

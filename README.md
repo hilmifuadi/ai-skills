@@ -8,6 +8,10 @@
 </p>
 
 <p align="center">
+  <sub><b>Built for Indonesia 🇮🇩, secondhand-market-aware for India 🇮🇳, Brazil 🇧🇷, Pakistan 🇵🇰, Nigeria 🇳🇬 &amp; the Philippines 🇵🇭. Answers in your language.</b></sub>
+</p>
+
+<p align="center">
   <a href="#-cara-pakai"><img alt="Claude" src="https://img.shields.io/badge/Claude-✓-D97757?style=for-the-badge"></a>
   <a href="#-cara-pakai"><img alt="ChatGPT" src="https://img.shields.io/badge/ChatGPT-✓-10A37F?style=for-the-badge"></a>
   <a href="#-cara-pakai"><img alt="Gemini" src="https://img.shields.io/badge/Gemini-✓-4285F4?style=for-the-badge"></a>
@@ -49,6 +53,30 @@ Skill di repo ini ngajarin AI cara menilai kayak **teman yang ngerti hardware da
 |---|---|---|
 | 🖥️ [`compare-pc`](./compare-pc/SKILL.md) | PC rakitan & laptop, baru/bekas | Local LLM, AAA Gaming, Render 4K, Multitasking, Upgradability + biaya listrik |
 | 📱 [`compare-hp`](./compare-hp/SKILL.md) | HP baru/bekas, bisa cuma sebut merk/seri | Performa, Kamera, Layar, Baterai, Longevity, On-device AI, Konektivitas + status IMEI |
+
+### 🌍 Paham pasar bekas di 6 negara
+
+Jawaban selalu ngikut bahasamu, dan pasarnya dideteksi otomatis dari mata uang, marketplace, atau bahasa yang kamu pakai. Tiap negara punya profil sendiri (format harga, sumber harga, tarif listrik, operator, dan cek registrasi HP):
+
+| Pasar | Cek khas yang dijalankan |
+|---|---|
+| 🇮🇩 Indonesia | Cek IMEI Bea Cukai (CEIR), resmi vs inter vs BM, tarif PLN per golongan |
+| 🇮🇳 India | Cek KYM/CEIR Sanchar Saathi, IMEI hasil tamper, tarif listrik per negara bagian |
+| 🇧🇷 Brazil | Homologasi Anatel, cek HP curian Celular Seguro, bandeira tarifária, voltase 127/220 V |
+| 🇵🇰 Pakistan | PTA/DIRBS (8484), pajak PTA paspor vs CNIC, HP patched/JV, load-shedding |
+| 🇳🇬 Nigeria | Cek IMEI NCC (*315#), "London-used" vs "Naija-used", tarif Band A–E NERC |
+| 🇵🇭 Filipina | Openline vs locked (GPP), blokir IMEI curian NTC, tarif Meralco |
+
+Negara lain tetap jalan pakai profil generik. Mau negaramu punya profil sendiri? [Buka issue atau PR](https://github.com/hilmifuadi/ai-skills/issues).
+
+<details>
+<summary><b>🇬🇧 In English</b></summary>
+<br>
+
+Agent skills that turn your AI into a friend who knows hardware **and** your local secondhand market. Send screenshots or links of used PC or phone listings and get 0–100 rubric scores, local market prices, value per local currency, an offer price, and a used-hardware checklist, in your own language.
+
+Built for Indonesia, with secondhand-market profiles for India, Brazil, Pakistan, Nigeria and the Philippines (IMEI/PTA/Anatel registration checks, local marketplaces, electricity tariffs). Other countries use a generic profile. Usage is the same as below: `/compare-pc`, `/compare-hp`, or *"Use the compare-pc skill from https://github.com/hilmifuadi/ai-skills to compare [listings]"*.
+</details>
 
 ## 🎬 Contoh nyata: 4 listing PC bekas, 1 prompt
 
