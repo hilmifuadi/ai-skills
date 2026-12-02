@@ -20,7 +20,7 @@ git clone https://github.com/hilmifuadi/ai-skills.git
 cp -r ai-skills/compare-pc ai-skills/compare-hp ~/.claude/skills/
 ```
 
-Lalu panggil dengan `@compare-pc` / `@compare-hp`, atau cukup minta Claude membandingkan spesifikasi PC, laptop, atau HP.
+Lalu panggil dengan `/compare-pc` / `/compare-hp` (di agent lain bisa `@compare-pc` / `@compare-hp`), atau cukup minta Claude membandingkan spesifikasi PC, laptop, atau HP.
 
 **Praktis** - cukup minta agent untuk "Pasang skill dari https://github.com/hilmifuadi/ai-skills"
 ## Lisensi
