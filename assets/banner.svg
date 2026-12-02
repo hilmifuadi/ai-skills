@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1020"/>
+      <stop offset="1" stop-color="#1A1036"/>
+    </linearGradient>
+    <linearGradient id="hot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FF4D8D"/>
+      <stop offset="1" stop-color="#FFB547"/>
+    </linearGradient>
+    <linearGradient id="cool" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3D7BFF"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.85" cy="0.15" r="0.5">
+      <stop offset="0" stop-color="#FF4D8D" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#FF4D8D" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.1" cy="0.95" r="0.5">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="420" rx="28" fill="url(#bg)"/>
+  <rect width="1200" height="420" rx="28" fill="url(#glow1)"/>
+  <rect width="1200" height="420" rx="28" fill="url(#glow2)"/>
+
+  <g font-family="Segoe UI, Inter, Helvetica Neue, Arial, sans-serif">
+    <rect x="64" y="64" width="232" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.18"/>
+    <circle cx="86" cy="82" r="6" fill="#4ADE80"/>
+    <text x="102" y="88" font-size="16" font-weight="600" fill="#E5E7EB">Agent Skill · Pasar Indonesia</text>
+
+    <text x="64" y="172" font-size="60" font-weight="800" fill="#FFFFFF">Mana yang paling</text>
+    <text x="64" y="242" font-size="60" font-weight="800" fill="url(#hot)">worth it?</text>
+    <text x="64" y="292" font-size="22" fill="#C7CBE0">Kirim screenshot listing PC / HP, dapet skor 0–100,</text>
+    <text x="64" y="324" font-size="22" fill="#C7CBE0">harga pasaran, harga tawar &amp; checklist COD. Satu prompt.</text>
+
+    <g font-size="15" font-weight="600">
+      <rect x="64" y="350" width="132" height="34" rx="10" fill="#FFFFFF" fill-opacity="0.08"/>
+      <text x="82" y="373" fill="#FFB547">compare-pc</text>
+      <rect x="208" y="350" width="132" height="34" rx="10" fill="#FFFFFF" fill-opacity="0.08"/>
+      <text x="226" y="373" fill="#22D3EE">compare-hp</text>
+    </g>
+  </g>
+
+  <!-- score card -->
+  <g transform="translate(740,70)" font-family="Consolas, SFMono-Regular, Menlo, monospace">
+    <rect width="396" height="280" rx="20" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.14"/>
+    <text x="28" y="44" font-size="14" fill="#9CA3C7" letter-spacing="1.5">OVERALL SCORE</text>
+
+    <text x="28" y="86" font-size="15" fill="#F3F4F6">@penjual_a · 14 Jt</text>
+    <text x="368" y="86" font-size="15" fill="#FFB547" text-anchor="end" font-weight="700">★ 77</text>
+    <rect x="28" y="96" width="340" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.1"/>
+    <rect x="28" y="96" width="262" height="12" rx="6" fill="url(#hot)"/>
+
+    <text x="28" y="142" font-size="15" fill="#F3F4F6">@penjual_b · 17,5 Jt</text>
+    <text x="368" y="142" font-size="15" fill="#E5E7EB" text-anchor="end">68</text>
+    <rect x="28" y="152" width="340" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.1"/>
+    <rect x="28" y="152" width="231" height="12" rx="6" fill="url(#cool)"/>
+
+    <text x="28" y="198" font-size="15" fill="#F3F4F6">@penjual_c · 12,5 Jt</text>
+    <text x="368" y="198" font-size="15" fill="#E5E7EB" text-anchor="end">58</text>
+    <rect x="28" y="208" width="340" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.1"/>
+    <rect x="28" y="208" width="197" height="12" rx="6" fill="url(#cool)"/>
+
+    <text x="28" y="254" font-size="13" fill="#9CA3C7">value terbaik: 5,50 poin / juta</text>
+  </g>
+</svg>
