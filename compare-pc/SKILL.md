@@ -1,6 +1,6 @@
 ---
 name: compare-pc
-description: Membandingkan atau menilai PC rakitan/laptop (bekas/baru, 1 unit atau lebih): local LLM, game AAA, render 4K, multitasking, upgradability, value per rupiah & cek barang bekas. Pakai saat @compare-pc dipanggil atau saat diminta membandingkan/menilai spesifikasi PC/laptop.
+description: Membandingkan atau menilai PC rakitan/laptop (bekas/baru, 1 unit atau lebih): local LLM, game AAA, render 4K, multitasking, upgradability, value per rupiah & cek barang bekas. Pakai saat /compare-pc atau @compare-pc dipanggil atau saat diminta membandingkan/menilai spesifikasi PC/laptop.
 ---
 
 # Compare PC & Laptop
@@ -25,9 +25,17 @@ Sebelum menilai, tentukan dulu patokan via riset real-time dan tulis di output:
 * **Model Referensi LLM:** Model open-weights terbaik untuk coding + vision + tool calling yang **muat penuh di VRAM GPU Referensi** pada kuantisasi Q4 (setara Q4_K_M) dengan **konteks 32K token** (lihat Aturan VRAM & Konteks di rubrik Local LLM).
 * **Game Referensi:** Game AAA terberat yang aktif dipakai sebagai benchmark saat ini.
 
+Ketiga patokan **wajib ditulis dengan nama konkret** (nama GPU, nama + ukuran model + kuantisasi, judul game), bukan deskripsi seperti "GPU terkuat saat ini".
+
 ### Rubrik Skor per Kategori (Wajib dipakai agar skor konsisten)
 
 Interpolasi linear di antara anchor. Skor di luar anchor wajib dijelaskan alasannya.
+
+**Bukti Skor (WAJIB, per kategori per opsi):** Setiap skor harus punya satu baris bukti di bagian analisis dengan format
+`Metrik → Angka (sumber) → Anchor terdekat → Skor`, contoh: `Game Referensi 1440p Ultra native → 68 FPS (sumber) → di antara anchor 50 dan 75 → 62`.
+* Pakai metrik yang **disebut di anchor** (FPS Game Referensi, tok/s Model Referensi, core/RAM, dll.), bukan metrik pengganti seperti rata-rata banyak game.
+* Jika angka untuk komponen persis tidak ditemukan, pakai komponen setara dan sebutkan, atau tulis `estimasi` dan pilih skor yang **lebih konservatif**.
+* Fitur di luar kriteria rubrik boleh dibahas di analisis, tetapi **tidak menambah skor** kategori.
 
 **1. Local LLM & AI**
 | Skor | Kriteria |
@@ -45,6 +53,11 @@ Faktor penentu: kapasitas VRAM, memory bus width (128-bit vs 192/256/384-bit+), 
 * Patokan 32K dipilih karena realistis untuk sub-agent dengan tool terbatas; konteks lebih panjang adalah tugas orchestrator Frontier.
 * **Konteks maksimal yang muat** (dengan KV cache fp16 dan q8) dilaporkan sebagai info tambahan per opsi — tidak memengaruhi skor.
 
+**Aturan Model MoE (Mixture of Experts):**
+* Model MoE (parameter aktif jauh lebih kecil dari total, misal "35B-A3B") bisa berjalan cukup cepat walau sebagian expert di-offload ke RAM sistem.
+* Untuk opsi yang VRAM-nya tidak cukup memuat Model Referensi secara penuh, cek apakah ada benchmark/estimasi **MoE dengan expert offload ke RAM** (butuh RAM sistem cukup untuk sisa bobot). Jika ≥15 tok/s, opsi tersebut boleh dinilai minimal di anchor 50; tulis konfigurasi offload-nya di rekomendasi model.
+* Skor 75–100 tetap mensyaratkan Model Referensi **muat penuh di VRAM**.
+
 **2. AAA Gaming**
 | Skor | Kriteria |
 |---|---|
@@ -53,7 +66,7 @@ Faktor penentu: kapasitas VRAM, memory bus width (128-bit vs 192/256/384-bit+), 
 | 50 | 1440p High ≥60 FPS |
 | 25 | 1080p Medium ≥60 FPS |
 | 0 | Tidak sanggup 1080p Low 30 FPS |
-Catat juga 1% low / kestabilan frametime.
+Skor wajib berdasarkan **FPS Game Referensi** pada resolusi/setting anchor untuk GPU tersebut (laptop: TGP yang sama). Rata-rata multi-game hanya data pendukung. Catat juga 1% low / kestabilan frametime.
 
 **3. Video Rendering 4K**
 | Skor | Kriteria |
@@ -136,7 +149,7 @@ Setiap opsi WAJIB diberi penanda yang intuitif dan langsung dikenali pengguna, b
 3. **Fallback** — kombinasi singkat komponen paling membedakan (CPU + GPU), hanya jika poin 1 & 2 tidak tersedia.
 
 **Aturan penanda:**
-* Format: `Penanda (Harga Jt)`, contoh `@rakitan_bekasi (14 Jt)`. Maksimal ±36 karakter termasuk harga.
+* Format: `Penanda (Harga Jt)`, contoh `@rakitan_bekasi (14 Jt)`. Maksimal ±36 karakter termasuk harga. Harga dibulatkan maksimal 1 desimal (`29,5 Jt`, bukan `29,499 Jt`).
 * Wajib unik antar opsi. Jika dua opsi dari penjual yang sama, tambahkan ciri pembeda (contoh: `@rakitan_bekasi · Case Putih`).
 * Wajib konsisten & identik di SEMUA bagian output: diagram, header tabel, analisis, value, checklist, dan kesimpulan.
 * Tampilkan **legenda singkat** di awal output: Penanda → ringkasan listing/link sumber.
@@ -228,7 +241,7 @@ Evaluasi AI wajib memuat rekomendasi model LLM lokal untuk **Coding & Automated 
 * **Paid Frontier Subscription Tier:** Mengasumsikan pengguna menggunakan *paid subscription plan* model Frontier flagship paling mutakhir yang aktif di pasaran saat ini sebagai **High-Level Orchestrator & Code Architect**.
 * **Peran Local LLM:** Berfungsi sebagai **Lightweight Fast Execution Sub-agent** lokal (code completion, fast tool/function calling, local file/DB parsing, dan visual UI inspection) untuk menghemat limit token API paid plan dan menjaga privasi kode lokal.
 * **Kapabilitas Model Wajib:** **Vision** (baca screenshot/diagram), **Tool/Function Calling** (eksekusi CLI/JSON), dan **Bahasa Indonesia** yang lancar.
-* **Rekomendasi Terkini (Melalui Deep Research Real-Time):** Untuk setiap opsi PC, rekomendasikan model open-weights terbaik yang muat di VRAM opsi tersebut, lengkap dengan kuantisasi yang disarankan, estimasi tok/s pada konteks 32K, dan konteks maksimal yang muat.
+* **Rekomendasi Terkini (Melalui Deep Research Real-Time):** Untuk setiap opsi PC, rekomendasikan model open-weights terbaik yang muat di VRAM opsi tersebut. **Wajib dalam bentuk tabel** per opsi dengan kolom: nama model + ukuran, kuantisasi, VRAM terpakai (bobot + KV 32K + overhead), estimasi tok/s pada konteks 32K, konteks maksimal (KV fp16 / q8). Jawaban umum seperti "model 7B–8B" tidak cukup.
 * **Tips Efisiensi Konteks (sertakan singkat):** kuantisasi KV cache ke q8 menghemat VRAM KV ±separuh; sub-agent lokal sebaiknya hanya diberi tool/MCP yang relevan dengan tugasnya, bukan semua tool sekaligus, agar konteks tidak habis oleh definisi tool.
 
 ---
@@ -269,4 +282,16 @@ Wajib disertakan jika ada opsi bekas. Sesuaikan dengan komponen yang ada:
 5. **Value for Money, Biaya Listrik & Strategi Harga Tawar:** Tabel poin per juta, estimasi listrik per bulan, harga ketengan vs paket, rekomendasi harga tawar.
 6. **Checklist Cek Fisik Barang Bekas:** Jika ada opsi bekas.
 7. **Kesimpulan & Rekomendasi Akhir:** Keputusan tegas opsi mana yang paling *worth it*.
-8. **Sumber:** Daftar link benchmark & listing harga yang dipakai.
+8. **Sumber:** Daftar link benchmark & listing harga yang dipakai, dikumpulkan di akhir (sitasi inline boleh ditambahkan, tetapi tidak menggantikan daftar ini).
+
+## Self-Check Sebelum Mengirim Jawaban (WAJIB)
+
+Periksa ulang dan perbaiki sebelum menjawab:
+- [ ] Ketiga patokan ditulis dengan nama konkret.
+- [ ] Ke-8 bagian Format Output ada dan berurutan.
+- [ ] Setiap skor kategori punya baris Bukti Skor yang memakai metrik anchor.
+- [ ] Setiap bar berisi tepat 40 karakter dan jumlah `█` = `round(Skor × 0,4)` (hitung ulang tiap bar; jika ada tool kode, generate bar dengan kode).
+- [ ] Penanda identik di semua bagian, **termasuk harga**, dengan harga maksimal 1 desimal.
+- [ ] Perhitungan Overall cocok dengan bobot mode yang dipakai.
+- [ ] Ada tabel rekomendasi model lokal per opsi (model, kuantisasi, VRAM, tok/s, konteks maks).
+- [ ] Opsi bekas: ada harga ketengan vs paket dan harga buka/target (kecuali NETT).

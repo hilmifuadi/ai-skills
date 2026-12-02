@@ -1,6 +1,6 @@
 ---
 name: compare-hp
-description: Membandingkan atau menilai HP/smartphone (bekas/baru, 1 unit atau lebih, termasuk input yang cuma menyebut merk/seri): performa & gaming, kamera, layar, baterai, longevity, on-device AI, konektivitas, value per rupiah, status IMEI & cek HP bekas. Pakai saat @compare-hp dipanggil atau saat diminta membandingkan/menilai HP.
+description: Membandingkan atau menilai HP/smartphone (bekas/baru, 1 unit atau lebih, termasuk input yang cuma menyebut merk/seri): performa & gaming, kamera, layar, baterai, longevity, on-device AI, konektivitas, value per rupiah, status IMEI & cek HP bekas. Pakai saat /compare-hp atau @compare-hp dipanggil atau saat diminta membandingkan/menilai HP.
 ---
 
 # Compare HP
@@ -26,6 +26,8 @@ Pengguna sering hanya menyebut nama seri ("A vs B") atau bahkan hanya merk. Jang
 4. **Jika seri tidak dijual resmi di Indonesia:** pakai varian internasional yang paling umum, dan WAJIB masuk aturan Status IMEI.
 5. **Jika hanya merk tanpa seri** ("HP Xiaomi yang bagus"): pakai rentang harga HP pembanding (atau budget yang disebut pengguna) ±10%, lalu pilih seri terbaik merk itu di rentang tersebut via riset real-time; jelaskan pilihannya dalam 1 kalimat.
 6. **Jika tahun/generasi tidak disebut:** asumsikan generasi terbaru yang masih dijual; untuk bekas, generasi yang paling banyak beredar di harga yang disebut.
+7. **Jika input level ekosistem/kelas** ("flagship Android", "HP gaming terbaik"): pilih HP **resmi Indonesia** dengan performa keseluruhan tertinggi di kelas itu berdasarkan riset real-time, bukan yang paling populer. Jika dua kandidat bersaing ketat (misal beda kekuatan: kamera vs performa), tampilkan keduanya (maksimal 3 opsi total) dan jelaskan alasan pemilihan dalam 1 kalimat.
+8. **Skor hanya untuk varian yang diasumsikan.** Keunggulan varian lain (RAM lebih besar, storage, chipset beda) boleh disebut di catatan, tetapi **tidak boleh menaikkan skor** varian yang dinilai.
 
 Bertanya ke pengguna hanya jika asumsi akan mengubah rekomendasi akhir secara drastis DAN tidak bisa dicakup dengan menampilkan dua varian.
 
@@ -38,11 +40,20 @@ Bertanya ke pengguna hanya jika asumsi akan mengubah rekomendasi akhir secara dr
 Tentukan via riset real-time dan tulis di output:
 * **HP Referensi:** flagship terkuat yang tersedia di pasar saat analisa dijalankan (per kategori boleh beda HP — misal raja kamera ≠ raja baterai).
 * **Game Referensi:** game mobile terberat yang aktif dipakai sebagai benchmark saat ini.
-* **Model Referensi On-device AI:** model open-weights terbaik yang **muat di RAM HP dengan RAM terbesar di pasar** pada kuantisasi Q4, dengan konteks 4K token dan sisa RAM ≥4GB untuk sistem.
+* **Model Referensi On-device AI:** model open-weights **terbesar/terbaik** yang **muat di RAM HP dengan RAM terbesar di pasar** pada kuantisasi Q4, dengan konteks 4K token dan sisa RAM ≥4GB untuk sistem. Jangan memilih model kecil hanya karena datanya tersedia.
+
+Semua patokan **wajib ditulis dengan nama konkret** (nama HP per kategori, judul game, nama + ukuran model + kuantisasi), bukan deskripsi seperti "flagship kamera terbaik".
 
 ### Rubrik Skor per Kategori (Wajib dipakai agar skor konsisten)
 
 Interpolasi linear di antara anchor. Skor di luar anchor wajib dijelaskan alasannya.
+
+**Bukti Skor (WAJIB, per kategori per opsi):** Setiap skor harus punya satu baris bukti di bagian analisis dengan format
+`Metrik → Angka (sumber) → Anchor terdekat → Skor`, contoh: `Stabilitas stress test → 72% (sumber) → anchor 75 → 76`.
+* Pakai metrik yang **disebut di anchor** (FPS & stabilitas, PWM Hz, durasi uji baterai, menit charging, sisa tahun update, tok/s, band 5G, dll.).
+* Untuk satu kategori, pakai **sumber uji yang sama** untuk semua opsi agar adil.
+* Jika data tidak ditemukan, tulis `tidak ditemukan`/`estimasi` dan pilih skor yang **lebih konservatif**.
+* Fitur di luar kriteria rubrik (S Pen, DeX, ekosistem, dll.) dibahas di analisis/kesimpulan, tetapi **tidak menambah skor** kategori.
 
 **1. Performa & Gaming**
 | Skor | Kriteria |
@@ -71,16 +82,25 @@ Faktor: chipset, sustained performance, sistem pendingin, RAM, kecepatan storage
 | 50 | OLED 60–90Hz, atau LCD 120Hz berkualitas |
 | 25 | LCD 60–90Hz resolusi HD+, redup di luar ruangan |
 | 0 | Layar buruk (redup, warna pudar, resolusi rendah) |
+Wajib melaporkan kecerahan puncak terukur (nits) dan frekuensi PWM/metode dimming (Hz) per opsi; jika PWM tidak ditemukan, tulis `tidak ditemukan`.
 
 **4. Baterai & Charging**
+`Skor = 75% × Skor Daya Tahan + 25% × Skor Charging`
+
+*Daya Tahan* — pakai **satu uji baterai independen yang sama** untuk semua opsi dan HP Referensi baterai (sebutkan nama uji & sumbernya, misal uji web browsing atau active use dari satu reviewer):
+`Skor Daya Tahan = min(100, Hasil Opsi ÷ Hasil HP Referensi × 100)`
+
+*Charging* (pakai charger resmi yang didukung):
 | Skor | Kriteria |
 |---|---|
-| 100 | SoT campuran ≥10 jam, charging 0–100% ≤30 menit, ada wireless charging |
-| 75 | SoT 8–10 jam, charging ≤45 menit |
-| 50 | SoT 6–8 jam, charging ≤70 menit |
-| 25 | SoT 4–6 jam atau charging sangat lambat |
-| 0 | SoT <4 jam |
-Untuk HP bekas: sesuaikan dengan kesehatan baterai aktual (lihat Checklist).
+| 100 | 0–100% ≤30 menit + ada wireless charging |
+| 75 | 0–100% ≤45 menit (wireless ada) |
+| 50 | 0–100% ≤70 menit |
+| 25 | 0–100% >70 menit |
+| 0 | >120 menit |
+Tanpa wireless charging: kurangi 10 poin dari Skor Charging.
+
+Untuk HP bekas: kalikan Skor Daya Tahan dengan kesehatan baterai aktual (misal 85% → ×0,85; lihat Checklist).
 
 **5. Longevity & Build**
 | Skor | Kriteria |
@@ -91,16 +111,30 @@ Untuk HP bekas: sesuaikan dengan kesehatan baterai aktual (lihat Checklist).
 | 25 | Sisa dukungan ≤1–2 tahun, tanpa IP rating, build plastik |
 | 0 | Sudah tidak mendapat update sama sekali |
 Hitung **sisa** dukungan dari tanggal hari ini (penting untuk HP bekas), bukan total janji saat rilis.
+Jika vendor **tidak punya janji update resmi** yang spesifik: pakai minimum resmi yang terdokumentasi (lembar produk/regulasi); rekam jejak historis vendor boleh menambah **maksimal +5 poin** dengan bukti generasi-generasi sebelumnya. Tulis dasar yang dipakai.
 
 **6. On-device AI**
+`Skor = 70% × Skor LLM Lokal + 30% × Skor Fitur AI Vendor`
+
+*LLM Lokal* (kecepatan generate/decode, konteks 4K; kecepatan HP dibatasi bandwidth memori, jadi anchor ini sengaja realistis):
 | Skor | Kriteria |
 |---|---|
-| 100 | Model Referensi muat di RAM & berjalan ≥20 tok/s via NPU/GPU; fitur AI bawaan vendor berjalan on-device (offline) dan mendukung Bahasa Indonesia |
-| 75 | Model satu kelas di bawah Referensi ≥20 tok/s, ATAU Referensi 10–19 tok/s; fitur AI vendor lengkap (sebagian via cloud) |
-| 50 | Hanya model kecil yang lancar; fitur AI vendor terbatas atau sebagian tidak mendukung Bahasa Indonesia |
-| 25 | Model kecil berjalan lambat (<8 tok/s); fitur AI minim |
-| 0 | Tidak mampu menjalankan model lokal; tanpa fitur AI berarti |
-Faktor: RAM total & sisa RAM, kemampuan NPU, dukungan runtime/aplikasi LLM lokal, ketersediaan fitur AI vendor di region Indonesia. Laporkan juga model lokal yang direkomendasikan untuk HP tersebut + estimasi tok/s.
+| 100 | Model Referensi muat di RAM & berjalan ≥8 tok/s |
+| 75 | Model Referensi 4–7 tok/s, ATAU model ±separuh ukuran Referensi ≥15 tok/s |
+| 50 | Hanya model kelas 3–4B yang lancar (≥15 tok/s) |
+| 25 | Hanya model ≤2B yang lancar, atau model 3–4B <8 tok/s |
+| 0 | Tidak mampu menjalankan model lokal |
+
+*Fitur AI Vendor:*
+| Skor | Kriteria |
+|---|---|
+| 100 | Fitur AI bawaan lengkap, sebagian besar berjalan on-device (offline), mendukung Bahasa Indonesia, tersedia di region Indonesia |
+| 75 | Lengkap tetapi banyak via cloud, Bahasa Indonesia didukung |
+| 50 | Terbatas, atau sebagian besar tidak mendukung Bahasa Indonesia / tidak tersedia di Indonesia |
+| 25 | Minim |
+| 0 | Tidak ada |
+
+Faktor: RAM total & sisa RAM **varian yang dinilai**, bandwidth memori, NPU, dukungan runtime/aplikasi LLM lokal. Laporkan model lokal yang direkomendasikan untuk HP tersebut (nama, ukuran, kuantisasi) + estimasi tok/s; jika angka tok/s berasal dari HP lain, sebutkan HP-nya.
 
 **7. Konektivitas**
 | Skor | Kriteria |
@@ -110,6 +144,7 @@ Faktor: RAM total & sisa RAM, kemampuan NPU, dukungan runtime/aplikasi LLM lokal
 | 50 | 5G band terbatas atau beberapa fitur tidak ada (misal tanpa NFC/eSIM) |
 | 25 | Hanya 4G, Wi-Fi lama, tanpa NFC |
 | 0 | Konektivitas bermasalah di jaringan Indonesia |
+Wajib cek band 5G/4G varian yang dinilai terhadap band operator Indonesia, dan konfigurasi SIM (fisik/eSIM) varian resmi Indonesia.
 
 ### Rumus Skor Overall (Wajib dihitung, bukan ditebak)
 
@@ -161,7 +196,7 @@ Default memakai **Mode Seimbang**. Jika pengguna menyebut kebutuhan tertentu ("b
 3. **Fallback:** nama seri singkat — hanya jika poin 1 & 2 tidak ada (misal pengguna membandingkan dua seri baru tanpa listing).
 
 **Aturan penanda:**
-* Format: `Penanda · Varian (Harga Jt)`, contoh `@gadget_bdg · 12/256 (8,5 Jt)`. Maksimal ±38 karakter.
+* Format: `Penanda · Varian (Harga Jt)`, contoh `@gadget_bdg · 12/256 (8,5 Jt)`. Maksimal ±38 karakter. Harga dibulatkan maksimal 1 desimal (`29,5 Jt`, bukan `29,499 Jt`).
 * Unik antar opsi; konsisten & identik di SEMUA bagian output.
 * Tampilkan **legenda** di awal output: Penanda → seri lengkap, varian (asumsi atau pasti), status IMEI, link listing.
 
@@ -295,4 +330,15 @@ Wajib disertakan jika ada opsi bekas:
 6. **Status IMEI & Garansi:** Ringkasan risiko per opsi.
 7. **Checklist Cek Fisik HP Bekas:** Jika ada opsi bekas.
 8. **Kesimpulan & Rekomendasi Akhir:** Keputusan tegas opsi mana yang paling *worth it* (dan untuk tipe pengguna seperti apa jika berbeda per mode).
-9. **Sumber:** Link review, benchmark, dan listing harga yang dipakai.
+9. **Sumber:** Link review, benchmark, dan listing harga yang dipakai, dikumpulkan di akhir (sitasi inline boleh ditambahkan, tetapi tidak menggantikan daftar ini).
+
+## Self-Check Sebelum Mengirim Jawaban (WAJIB)
+
+Periksa ulang dan perbaiki sebelum menjawab:
+- [ ] Semua patokan (HP per kategori, Game, Model AI) ditulis dengan nama konkret.
+- [ ] Ke-9 bagian Format Output ada dan berurutan (Checklist bekas boleh dilewati jika tidak ada opsi bekas).
+- [ ] Setiap skor kategori punya baris Bukti Skor yang memakai metrik anchor; tidak ada poin dari fitur di luar rubrik atau dari varian lain.
+- [ ] Setiap bar berisi tepat 40 karakter dan jumlah `█` = `round(Skor × 0,4)` (hitung ulang tiap bar; jika ada tool kode, generate bar dengan kode).
+- [ ] Penanda identik di semua bagian, **termasuk harga di breakdown kategori**, dengan harga maksimal 1 desimal.
+- [ ] Perhitungan Overall, Baterai (75/25), dan On-device AI (70/30) cocok dengan rumusnya.
+- [ ] Setiap opsi punya status IMEI & jenis garansi.
