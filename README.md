@@ -74,9 +74,10 @@ Skill di repo ini ngajarin AI cara menilai kayak **teman yang ngerti hardware da
 <p align="center"><img src="./assets/demo/10.png" alt="Kesimpulan & rekomendasi akhir" width="720"></p>
 
 <details>
-<summary><b>Lihat hasil lengkapnya</b> (breakdown kategori, analisis Local LLM, biaya listrik, checklist COD)</summary>
+<summary><b>Lihat hasil lengkapnya</b> (breakdown kategori, upgradability, analisis Local LLM, biaya listrik, checklist COD)</summary>
 <br>
 <p align="center"><img src="./assets/demo/3.png" alt="Breakdown per kategori" width="640"></p>
+<p align="center"><img src="./assets/demo/11.png" alt="Breakdown Upgradability &amp; Longevity" width="640"></p>
 <p align="center"><img src="./assets/demo/5.png" alt="Analisis detail & rekomendasi Local LLM" width="640"></p>
 <p align="center"><img src="./assets/demo/7.png" alt="Estimasi biaya listrik bulanan" width="720"></p>
 <p align="center"><img src="./assets/demo/9.png" alt="Checklist cek fisik barang bekas" width="640"></p>
