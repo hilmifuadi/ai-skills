@@ -24,9 +24,9 @@ Evaluate one or compare several phones/smartphones (new or used) for the user's 
 
 * **Price format:** `8,5 Jt` (millions of Rupiah, max 1 decimal).
 * **Value unit:** points per 1 million Rupiah (`Skor ÷ Harga Jt`).
-* **Price sources:** official brand stores, Tokopedia, Shopee, official stores, Facebook Marketplace, phone buy-sell groups/forums. Distinguish **official (resmi)**, **international (inter)** and **used (bekas)** prices.
-* **Operators:** Telkomsel, Indosat Ooredoo Hutchison, XL Axiata/Smartfren (verify current 5G/4G bands via research).
-* **Registration statuses:** **Resmi ID** / **Inter – IMEI Terdaftar** / **Inter – IMEI Tidak Jelas/Tidak Terdaftar** (check via the current official government IMEI portal, found via research).
+* **Price sources:** Shopee, Tokopedia/TikTok Shop, Lazada, Blibli (prefer Official Store/Mall listings), brand stores; used: Tokopedia/Shopee used listings, OLX, Facebook Marketplace (highest scam risk). Bukalapak no longer sells physical goods. Distinguish **resmi**, **inter**, **BM** (unregistered IMEI) and **bekas** prices.
+* **Operators:** Telkomsel, Indosat Ooredoo Hutchison, XLSmart (XL + Smartfren merger, 2025); all run commercial 5G. Check n40 and n3 first, then 2,6 GHz and 700 MHz (verify current bands via research).
+* **Registration statuses:** **Resmi ID** / **Inter – IMEI Terdaftar** / **Inter – IMEI Tidak Jelas/Tidak Terdaftar** (⚠️ for the last). Unregistered IMEIs get no local signal. Check via Bea Cukai's IMEI page (beacukai.go.id/imei); Kemenperin's public checker closed in Sep 2025. Bea Cukai registration is free, so paid "unlock IMEI" services are a scam.
 
 ## Deep Research & Current Data (MANDATORY)
 

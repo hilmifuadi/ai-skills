@@ -1,27 +1,70 @@
 # Market Profile: Pakistan 🇵🇰 (PK)
 
-Shared by `compare-pc` and `compare-hp`. Facts marked *verify* change often: confirm them via real-time research before using.
+Shared by `compare-pc` and `compare-hp`. Facts dated "(as of …)" are volatile: re-verify them via real-time research at analysis time.
 
 ## Format
-* **Currency & price format:** Rupees, `Rs 85k` below one lakh, `Rs 1.5L` from one lakh (max 1 decimal).
+* **Currency & price format:** Rupees, `Rs 85k` below one lakh, `Rs 1.5 lakh` from one lakh (max 1 decimal). Local media print full figures (`Rs 563,999`) or "lakh" in prose.
 * **Value unit:** points per Rs 10,000 (`Score ÷ (Price ÷ 10,000)`).
 * **Estimate marker:** `(~Rs 85k [Estimate])`.
 
 ## Price Sources
-* **New:** brand stores, Daraz, PriceOye, local markets (Hafeez Centre Lahore, Saddar/Star City Karachi, Blue Area Islamabad).
-* **Used:** OLX Pakistan, Facebook Marketplace and groups, local shops.
-* Distinguish **PTA approved**, **non-PTA** and **used** prices. The price gap is mostly the PTA tax.
+* **New phones:** official brand stores/distributors, Daraz, PriceOye (phone-focused e-tailer), ProPakistani/PhoneWorld price pages.
+* **New PC parts:** Daraz, PC e-tailers such as CZone and Galaxy Computers (*verify* they're still current), physical markets.
+* **Used:** OLX Pakistan (biggest classifieds; its mobile category also carries new units), Facebook Marketplace/buy-sell groups, Daraz "Like New".
+* **Physical markets:** Hafeez Centre & Hall Road (Lahore); Saddar mobile market/Star City & Techno City (Karachi).
+* Distinguish **PTA approved**, **non-PTA** and **used** prices. Most of the gap is the PTA/FBR tax.
 
 ## Electricity (compare-pc)
-* NEPRA-regulated DISCO tariff per kWh (K-Electric in Karachi), slab-based (protected/unprotected). *Verify* current slabs and surcharges.
-* Load-shedding is common: mention UPS/inverter needs and voltage stabilizers.
+* One uniform NEPRA tariff covers all DISCOs **and K-Electric**. Residential base rates per kWh, after the Feb 2026 per-unit cuts (as of Dec 2026):
+  * **Protected** (≤200 units/month for the past 6 months): 1–100 Rs 10.54, 101–200 Rs 13.01.
+  * **Unprotected:** 1–100 Rs 22.44, 101–200 Rs 28.91, 201–300 Rs 33.10, 301–400 ~Rs 36.46, 401–500 ~Rs 38.95, 501–600 ~Rs 40.22, 601–700 ~Rs 41.85, >700 ~Rs 47.20.
+  * Since Feb 2026 every slab, protected ones included, also pays fixed charges of Rs 200–675 per kW per month.
+* A monthly fuel cost adjustment (FCA), quarterly adjustments and taxes come on top. Example: the Sep 2026 FCA was +Rs 2.36/unit, notified 7 Nov 2026. A gaming-PC household is usually unprotected: effective cost = slab rate + FCA + taxes + fixed charge.
+* In Oct 2026 the government announced it will scrap or relax the 200-unit/6-month protected rule. It was not finalised as of Dec 2026.
+* **Load-shedding** follows feeder losses. Punjab households reported 4–6 h outages plus voltage swings that damaged appliances (Jul 2026). Karachi's very-high-loss KE feeders averaged ~12 h/day (NEPRA, Sep 2026). Recommend a UPS/inverter, stabilizer/surge protection and a quality PSU.
 
 ## Network & Registration (compare-hp)
-* **Operators:** Jazz, Zong, Ufone/Telenor (*verify* merger status) and whether commercial 5G has launched (*verify*).
-* **Statuses:** **PTA Approved** / **Non-PTA** (stops working on local SIMs after the grace period unless the PTA tax is paid; include that tax in the effective price, ⚠️) / **Blocked/Patched** (⚠️, never the primary pick).
-* **How to check:** IMEI status via PTA DIRBS (SMS or web). *Verify* the current method. PTA tax amounts change with customs valuations: research the current amount for the exact model.
+* **Operators (as of Dec 2026):** Jazz, Ufone, Zong. PTCL bought Telenor Pakistan (31 Dec 2025) and merged it with Ufone/PTML (effective 1 Jul 2026); PTA share Oct 2026: Jazz 36.4%, Ufone 36.0%, Zong 26.6%. "e&" rebrand on hold.
+* **5G (as of Dec 2026):** auction 10 Mar 2026 — Jazz 700/2300/2600/3500 MHz, Ufone 2600/3500 (largest 3.5 GHz share), Zong 2600/3500. Jazz & Zong launched 19 Mar 2026; Ufone got its PTA commencement letter Apr 2026, rolling out later (Islamabad first). Rollout is phased: check the buyer's city; prefer phones with 3.5 GHz (n78).
+* **Statuses (DIRBS):**
+  * **Compliant (PTA Approved/Registered)**: safe, provided the model in the 8484 reply matches the phone and every IMEI (SIM 2/eSIM too) is Compliant.
+  * **Non-PTA (valid IMEI, unregistered)**: caution. Works **60 days** from first use on a local SIM, then gets blocked unless the PTA tax is paid. Visiting overseas Pakistanis and foreigners can use **TMRS**: 1 device tax-free for 120 days from arrival, per visit. Add the tax to the effective price. Working on a SIM today does not prove registration.
+  * **Blocked / Stolen / invalid (non-GSMA) IMEI / patched or CPID / model mismatch / only one IMEI paid**: ⚠️ never the primary pick.
+* **How to check:** dial `*#06#` (don't trust the box) and SMS each IMEI to **8484**, or use the DVS app or DIRBS web (dirbs.pta.gov.pk). The IMEI on the box must match the phone. Tax is paid via a PSID from DIRBS or `*8484#`.
+* **PTA tax:** FBR duties/taxes on customs value by USD slab, ~40% average plus fixed duties/levies (FBR to NA committee, Jun 2026; snippet only); passport rate < CNIC rate. Finance Act 2026-27 cut RD/ACD (Sep 2026). Used-phone values: Valuation Ruling 2070/2026 (Apr 2026, up to +175% on older models). Example: iPhone 17 Pro Max ≈ Rs 204,954 passport / Rs 225,449 CNIC (Jul 2026). Always look up the exact model.
+* **eSIM:** no documented loophole. eSIM IMEIs are checked and blocked like physical ones.
 
 ## Local Used-Market Risks
-* **PC:** ex-mining GPUs, unbranded PSUs, units damaged by voltage fluctuations.
-* **Phones:** "patched"/"JV" units sold as usable without PTA tax, refurbished units sold as new, iCloud/FRP-locked units, mismatched box IMEI.
-* **Culture:** bargaining is normal; check PTA status before paying.
+* **PC:** old ex-mining RX 570/580s are sold widely at Hafeez/Techno City, plus relabelled "RX 580 2048SP" cards (really RX 570s). Verify with GPU-Z and a real game test, check the fans, and repaste. Watch for hardware stressed by voltage swings.
+* **Phones:** **patched/CPID** (IMEI rooted, masked or borrowed from a cheaper taxed phone; illegal, blockable anytime or after an OS update; 8484 often names a different model), **JV** (carrier-locked imports run via Gevey/"Turbo SIM"), **stolen phones re-IMEI'd** in repair shops (Karachi arrests, Nov 2026), cloned/fake devices (PTA: buy from reputable sellers with original box + warranty, distrust too-cheap prices).
+* **Culture:** bargaining is normal. Meet in person and check PTA status on every IMEI before paying.
+
+## Sources
+* [NEPRA leaves end-consumer tariff unchanged](https://tribune.com.pk/story/2586812/nepra-leaves-end-consumer-tariff-unchanged): Express Tribune, 13 Jan 2026
+* [NEPRA approves Rs350 fixed monthly charge](https://tribune.com.pk/story/2592092/nepra-approves-rs350-fixed-monthly-charge): Express Tribune, 12 Feb 2026 (slabs above = Jan rates minus these cuts)
+* [NEPRA notifies Rs2.36 per unit hike](https://tribune.com.pk/story/2639122/nepra-notifies-rs236-per-unit-hike-in-electricity-price): Express Tribune, 7 Nov 2026
+* [Govt to end slab system punishing consumers crossing 200 units](https://www.dawn.com/news/2040250/govt-to-end-slab-system-punishing-power-consumers-crossing-200-unit-threshold): Dawn, 27 Oct 2026
+* [NEPRA orders K-Electric to end load-shedding](https://tribune.com.pk/story/2627009/nepra-orders-k-electric-to-end-load-shedding): Express Tribune, Sep 2026 (snippet)
+* [Power outages rile citizens](https://tribune.com.pk/story/2616018/power-outages-rile-citizens-1): Express Tribune, 2 Jul 2026
+* [PTCL completes acquisition of Telenor Pakistan](https://www.dawn.com/news/1964301): Dawn, 31 Dec 2025
+* [Telenor Pakistan, Ufone merge into PTML](https://propakistani.pk/2026/07/02/telenor-pakistan-ufone-merge-into-ptml-as-ptcl-splits-from-mergeco/): ProPakistani, 2 Jul 2026 (snippet; fetch blocked)
+* [Ufone rebranding: PC restrains PTA](https://www.brecorder.com/news/40439503/ufone-rebranding-pc-restrains-pta-from-granting-approval): Business Recorder, 15 Sep 2026
+* [Ufone market share hits 36%](https://www.techjuice.pk/ufone-cellular-market-share-hits-36-closes-gap-with-jazz/): TechJuice, Nov 2026 (PTA Oct data)
+* [Who won Pakistan's 5G auction?](https://profit.pakistantoday.com.pk/2026/03/12/who-won-pakistans-5g-auction/): Profit (Pakistan Today), 12 Mar 2026
+* [PTA issues 5G licences to three operators](https://tribune.com.pk/story/2598531/pta-issues-5g-licences-to-three-operators): Express Tribune, 20 Mar 2026
+* [PTA authorizes Ufone commercial 5G rollout](https://www.phoneworld.com.pk/pta-authorizes-ufone-to-begin-nationwide-commercial-5g-rollout/): PhoneWorld, 20 Apr 2026
+* [PTA approval in 2026: how to dodge the IMEI block](https://www.techjuice.pk/guides/pta-approval-in-2026-how-to-dodge-the-imei-block-and-save-your-wallet/): TechJuice, 19 Jan 2026
+* [DIRBS FAQs](https://dirbs.pta.gov.pk/faqs): PTA, undated (snippet; site refused connection)
+* [PTA warns mobile buyers to exercise caution](https://www.thenews.com.pk/print/1214179-pta-warns-mobile-buyers-to-exercise-caution): The News, 28 Jul 2024
+* [Used imported mobiles costlier after 175pc FBR hike](https://tribune.com.pk/story/2604416/used-imported-mobiles-become-costlier-after-175-fbr-hike): Express Tribune, 23 Apr 2026
+* [PTA tax on phones up to $200 may be reduced: FBR chairman](https://propakistani.pk/2026/06/21/pta-tax-on-imported-phones-up-to-200-may-be-reduced-fbr-chairman/): ProPakistani, 21 Jun 2026 (snippet; FBR $200 slab context)
+* [RD, ACD slashed on imported mobile phones](https://www.brecorder.com/news/40438963/rd-acd-slashed-on-imported-mobile-phones): Business Recorder, 11 Sep 2026
+* [iPhone 17 PTA tax in Pakistan](https://www.phoneworld.com.pk/apple-iphone-17-17-air-17-pro-17-pro-max-pta-tax/): PhoneWorld, updated 8 Jul 2026
+* [Karachi police recover 435 stolen and non-PTA phones](https://www.phoneworld.com.pk/karachi-police-recover-stolen-mobile-phones-imei-tampering/): PhoneWorld, 3 Nov 2026
+* [5 graphics cards under Rs 30k](https://www.techjuice.pk/5-graphics-cards-under-rs-30k-for-low-budget-1080p-gaming-in-pakistan/): TechJuice, ~Dec 2025
+* [Top online shopping websites of Pakistan](https://www.phoneworld.com.pk/top-5-online-shopping-websites-of-pakistan/): PhoneWorld, undated (OLX, Daraz; snippet)
+* [Daraz now also offering used electronics](https://www.brecorder.com/news/40258370): Business Recorder, 2024 (snippet)
+* [Selling safely on Facebook Marketplace: 2026 guide](https://www.techjuice.pk/guides/selling-safely-on-facebook-marketplace-the-ultimate-2026-guide/): TechJuice, 2026 (snippet)
+* [Mobile market of Lahore](https://www.phoneworld.com.pk/mobile-market-of-lahore/): PhoneWorld, undated (Hafeez Centre, Hall Road; snippet)
+* [Build a 1080p gaming PC for Rs 51,000](https://propakistani.pk/2017/10/30/build-new-1080p-gaming-pc-rs-51000-guide/): ProPakistani, 30 Oct 2017 (CZone, Galaxy)
+* [Customs seizes smuggled phones in Saddar mobile market raid](https://www.thenews.com.pk/print/1322012-customs-seizes-smuggled-cell-phones-in-saddar-mobile-market-raid): The News, 2025 (Star City; snippet)

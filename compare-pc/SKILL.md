@@ -24,9 +24,9 @@ Evaluate one or compare several PC builds or laptops (especially used/secondhand
 
 * **Price format:** `14 Jt` (millions of Rupiah, max 1 decimal, e.g. `29,5 Jt`).
 * **Value unit:** points per 1 million Rupiah (`Skor ÷ Harga Jt`).
-* **Price sources:** Tokopedia, Shopee, Facebook Marketplace, Indonesian PC buy-sell groups/forums, local computer stores.
-* **Electricity:** PLN tariff per kWh (research the current rate).
-* **Local risks:** ex-mining GPUs, no-brand PSUs in "paket" builds, unofficial-distributor warranties.
+* **Price sources:** Shopee, Tokopedia/TikTok Shop, Lazada, Blibli, brand stores, Harco Mangga Dua; used: Tokopedia/Shopee used listings, OLX, Facebook Marketplace and PC buy-sell groups (highest scam risk).
+* **Electricity:** PLN household tariff per kWh, reviewed quarterly; default class 1.300–2.200 VA (Rp1.444,70/kWh as of Q4 2026, re-verify).
+* **Local risks:** ex-mining GPUs sold as "like new" (check VRAM/BIOS with GPU-Z and benchmark); avoid transfers/DP outside marketplace escrow.
 
 ## Deep Research & Current Data (MANDATORY)
 

@@ -60,12 +60,12 @@ Jawaban selalu ngikut bahasamu, dan pasarnya dideteksi otomatis dari mata uang, 
 
 | Pasar | Cek khas yang dijalankan |
 |---|---|
-| 🇮🇩 Indonesia | IMEI Kemenperin/Bea Cukai, resmi vs inter, tarif PLN |
-| 🇮🇳 India | IMEI lewat CEIR/Sanchar Saathi, Cashify/OLX, tarif listrik per negara bagian |
-| 🇧🇷 Brazil | Homologasi Anatel, IMEI curian (CNCR), voltase 127/220 V |
-| 🇵🇰 Pakistan | PTA approved vs non-PTA + pajak PTA, load-shedding |
-| 🇳🇬 Nigeria | "London-used" vs "Nigerian-used", risiko HP curian, tarif band NERC |
-| 🇵🇭 Filipina | Openline vs locked, unit Japan/US, tarif Meralco |
+| 🇮🇩 Indonesia | Cek IMEI Bea Cukai (CEIR), resmi vs inter vs BM, tarif PLN per golongan |
+| 🇮🇳 India | Cek KYM/CEIR Sanchar Saathi, IMEI hasil tamper, tarif listrik per negara bagian |
+| 🇧🇷 Brazil | Homologasi Anatel, cek HP curian Celular Seguro, bandeira tarifária, voltase 127/220 V |
+| 🇵🇰 Pakistan | PTA/DIRBS (8484), pajak PTA paspor vs CNIC, HP patched/JV, load-shedding |
+| 🇳🇬 Nigeria | Cek IMEI NCC (*315#), "London-used" vs "Naija-used", tarif Band A–E NERC |
+| 🇵🇭 Filipina | Openline vs locked (GPP), blokir IMEI curian NTC, tarif Meralco |
 
 Negara lain tetap jalan pakai profil generik. Mau negaramu punya profil sendiri? [Buka issue atau PR](https://github.com/hilmifuadi/ai-skills/issues).
 
