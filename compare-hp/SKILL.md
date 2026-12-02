@@ -1,222 +1,243 @@
 ---
 name: compare-hp
-description: Membandingkan atau menilai HP/smartphone (bekas/baru, 1 unit atau lebih, termasuk input yang cuma menyebut merk/seri): performa & gaming, kamera, layar, baterai, longevity, on-device AI, konektivitas, value per rupiah, status IMEI & cek HP bekas. Pakai saat /compare-hp atau @compare-hp dipanggil atau saat diminta membandingkan/menilai HP.
+description: Compare or evaluate phones/smartphones (used or new, one unit or several, including input that only names a brand/series) on performance & gaming, camera, display, battery, longevity, on-device AI, connectivity, value for money, network/IMEI registration status and used-phone checks, with local secondhand-market pricing (Indonesia by default; also India, Brazil, Pakistan, Nigeria, Philippines). Use when /compare-hp or @compare-hp is invoked, or when asked to compare/evaluate phones in any language (e.g. "bandingkan HP", "HP bekas worth it gak", "compare these phones", "PTA approved or not", "comparar celular seminovo").
 ---
 
-# Compare HP
+# Compare Phones
 
-Skill untuk menilai satu atau membandingkan beberapa HP/smartphone (baru maupun bekas) untuk pasar Indonesia, dengan skor berbasis rubrik di 7 kategori, lalu ditutup dengan **Value for Money** dalam Rupiah dan **keamanan pembelian** (IMEI, garansi, kondisi bekas).
+Evaluate one or compare several phones/smartphones (new or used) for the user's local market, with rubric-based scores across 7 categories, closing with **Value for Money** in local currency and **purchase safety** (network registration/IMEI, warranty, used condition).
 
-## Prinsip Deep Research & Data Terkini (MANDATORY)
+## Language & Market (MANDATORY, decide first)
 
-* **Riset Terbuka & Real-time:** Spesifikasi varian, benchmark, review kamera/baterai/layar, kebijakan update OS, harga pasar, dan status ketersediaan resmi di Indonesia **wajib dicari via web search / deep research real-time**.
-* **Tanpa Hardcoded Product Examples:** Dilarang mengandalkan nama produk/chipset/model AI spesifik secara statis. Patokan "terbaik di pasar" selalu dicari ulang saat analisa dijalankan.
-* **Sumber Harga Pasar Indonesia:** Toko resmi brand, e-commerce (Tokopedia, Shopee, toko resmi/official store), Facebook Marketplace, grup/forum jual-beli HP. Bedakan harga **resmi**, **internasional (inter)**, dan **bekas**. Cantumkan sumber & rentang harga dalam Rupiah.
-* **Review Independen > Klaim Brand:** Untuk kamera, baterai, layar, dan throttling, utamakan hasil uji review independen, bukan angka marketing.
+* **Answer language:** always reply in the user's language (the language of their message). Translate section titles, table headers and analysis. Keep option labels, model names and the bar-chart blocks exactly as specified.
+* **Market detection** (first match wins):
+  1. Market/country named by the user.
+  2. Currency, marketplace, city or seller details in the listings (e.g. `Rp`/`Jt`/Tokopedia → ID, `₹`/Cashify → IN, `R$`/Mercado Livre → BR, `Rs`/PKR/"PTA approved" → PK, `₦`/Jiji/"London-used" → NG, `₱`/Carousell PH → PH).
+  3. The user's language (Indonesian → ID, Portuguese → BR, Urdu → PK, Tagalog/Filipino → PH).
+  4. Still unclear → ask one short question. If the user does not answer, use ID.
+* **Load the market profile** `markets/<code>.md` from this skill's folder (`id`, `in`, `br`, `pk`, `ng`, `ph`). If you cannot read local files, fetch `https://raw.githubusercontent.com/hilmifuadi/ai-skills/main/compare-hp/markets/<code>.md`. Markets without a profile use `markets/_generic.md`.
+* If the profile cannot be loaded, use the **Indonesia Essentials** below for ID. For other markets, apply the generic rules: local currency, local marketplaces found via research, prices marked `[Estimate]`, and blacklist + account-lock checks for registration status.
+* The profile defines: **price format**, **value unit** (points per X), **price sources**, **operators to check bands against**, **network registration statuses**, and **local used-market risks**. Every rule below that mentions price, value, sources, operators or registration uses the active profile.
+* Write `Market: <country> · Language: <language>` in the output legend.
+
+### Indonesia Essentials (default market, always available)
+
+* **Price format:** `8,5 Jt` (millions of Rupiah, max 1 decimal).
+* **Value unit:** points per 1 million Rupiah (`Skor ÷ Harga Jt`).
+* **Price sources:** official brand stores, Tokopedia, Shopee, official stores, Facebook Marketplace, phone buy-sell groups/forums. Distinguish **official (resmi)**, **international (inter)** and **used (bekas)** prices.
+* **Operators:** Telkomsel, Indosat Ooredoo Hutchison, XL Axiata/Smartfren (verify current 5G/4G bands via research).
+* **Registration statuses:** **Resmi ID** / **Inter – IMEI Terdaftar** / **Inter – IMEI Tidak Jelas/Tidak Terdaftar** (check via the current official government IMEI portal, found via research).
+
+## Deep Research & Current Data (MANDATORY)
+
+* **Open, real-time research:** Variant specs, benchmarks, camera/battery/display reviews, OS update policies, market prices and official availability in the active market **must be researched via web search / real-time deep research**.
+* **No hardcoded product examples:** Do not rely on specific product/chipset/AI-model names fixed in these instructions. "Best on the market" benchmarks are always researched again at analysis time.
+* **Local market prices:** Use the active profile's price sources. Distinguish **official**, **grey/imported** and **used** prices. List sources and price ranges in local currency.
+* **Independent reviews > brand claims:** For camera, battery, display and throttling, prefer independent review test results over marketing numbers.
 
 ---
 
-## Resolusi Varian (Input Hanya Merk/Seri)
+## Variant Resolution (Input Is Only a Brand/Series)
 
-Pengguna sering hanya menyebut nama seri ("A vs B") atau bahkan hanya merk. Jangan berhenti untuk bertanya — selesaikan dengan aturan berikut dan tulis asumsinya di output:
+Users often only name a series ("A vs B") or even just a brand. Do not stop to ask. Resolve with these rules and write the assumptions in the output:
 
-1. **Petakan semua varian** seri tersebut: RAM/storage, perbedaan chipset per region, versi resmi Indonesia vs internasional, varian 4G/5G.
-2. **Default = varian resmi Indonesia yang paling umum dijual.** Tulis sebagai `Varian Asumsi: 8/256 · Resmi ID` di legenda.
-3. **Jika varian berbeda chipset/kamera secara signifikan** (bukan cuma beda storage): nilai varian yang beredar di Indonesia, dan beri catatan singkat perbedaannya dengan varian lain.
-4. **Jika seri tidak dijual resmi di Indonesia:** pakai varian internasional yang paling umum, dan WAJIB masuk aturan Status IMEI.
-5. **Jika hanya merk tanpa seri** ("HP Xiaomi yang bagus"): pakai rentang harga HP pembanding (atau budget yang disebut pengguna) ±10%, lalu pilih seri terbaik merk itu di rentang tersebut via riset real-time; jelaskan pilihannya dalam 1 kalimat.
-6. **Jika tahun/generasi tidak disebut:** asumsikan generasi terbaru yang masih dijual; untuk bekas, generasi yang paling banyak beredar di harga yang disebut.
-7. **Jika input level ekosistem/kelas** ("flagship Android", "HP gaming terbaik"): pilih HP **resmi Indonesia** dengan performa keseluruhan tertinggi di kelas itu berdasarkan riset real-time, bukan yang paling populer. Jika dua kandidat bersaing ketat (misal beda kekuatan: kamera vs performa), tampilkan keduanya (maksimal 3 opsi total) dan jelaskan alasan pemilihan dalam 1 kalimat.
-8. **Skor hanya untuk varian yang diasumsikan.** Keunggulan varian lain (RAM lebih besar, storage, chipset beda) boleh disebut di catatan, tetapi **tidak boleh menaikkan skor** varian yang dinilai.
+1. **Map all variants** of the series: RAM/storage, chipset differences per region, official local version vs international, 4G/5G variants.
+2. **Default = the most commonly sold official variant in the active market.** Write it as `Assumed Variant: 8/256 · Official <market>` in the legend (ID: `Varian Asumsi: 8/256 · Resmi ID`).
+3. **If variants differ significantly in chipset/camera** (not just storage): score the variant sold in the active market, and add a short note on how it differs from the others.
+4. **If the series is not officially sold in the active market:** use the most common international variant, and it MUST go through the Network Registration Status rules.
+5. **If only a brand without series** ("a good Xiaomi phone"): use the comparison phone's price range (or the user's stated budget) ±10%, pick the brand's best series in that range via real-time research, and explain the pick in 1 sentence.
+6. **If year/generation is not stated:** assume the latest generation still on sale; for used, the generation most widely available at the stated price.
+7. **If the input is at ecosystem/class level** ("Android flagship", "best gaming phone"): pick the **officially sold** phone (in the active market) with the highest overall performance in that class based on real-time research, not the most popular one. If two candidates are close (e.g. different strengths: camera vs performance), show both (max 3 options total) and explain the selection in 1 sentence.
+8. **Score only the assumed variant.** Advantages of other variants (more RAM, storage, different chipset) may be mentioned in notes but **must not raise the score** of the variant being evaluated.
 
-Bertanya ke pengguna hanya jika asumsi akan mengubah rekomendasi akhir secara drastis DAN tidak bisa dicakup dengan menampilkan dua varian.
+Ask the user only if an assumption would drastically change the final recommendation AND cannot be covered by showing two variants.
 
 ---
 
-## Standard Benchmark Scoring System (Skala 0 - 100)
+## Standard Benchmark Scoring System (Scale 0 - 100)
 
-### Referensi Patokan (Gold Standard = Skor 100)
+### Reference Benchmarks (Gold Standard = Score 100)
 
-Tentukan via riset real-time dan tulis di output:
-* **HP Referensi:** flagship terkuat yang tersedia di pasar saat analisa dijalankan (per kategori boleh beda HP — misal raja kamera ≠ raja baterai).
-* **Game Referensi:** game mobile terberat yang aktif dipakai sebagai benchmark saat ini.
-* **Model Referensi On-device AI:** model open-weights **terbesar/terbaik** yang **muat di RAM HP dengan RAM terbesar di pasar** pada kuantisasi Q4, dengan konteks 4K token dan sisa RAM ≥4GB untuk sistem. Jangan memilih model kecil hanya karena datanya tersedia.
+Determine via real-time research and write in the output:
+* **Reference Phone:** the strongest flagship available at analysis time (may differ per category, e.g. camera king ≠ battery king).
+* **Reference Game:** the heaviest mobile game currently used as a benchmark.
+* **Reference On-device AI Model:** the **largest/best** open-weights model that **fits in the RAM of the phone with the most RAM on the market** at Q4 quantization, with 4K-token context and ≥4GB RAM left for the system. Do not pick a small model just because its data is available.
 
-Semua patokan **wajib ditulis dengan nama konkret** (nama HP per kategori, judul game, nama + ukuran model + kuantisasi), bukan deskripsi seperti "flagship kamera terbaik".
+All references **must be written with concrete names** (phone name per category, game title, model name + size + quantization), not descriptions like "the best camera flagship".
 
-### Rubrik Skor per Kategori (Wajib dipakai agar skor konsisten)
+### Scoring Rubric per Category (mandatory, for consistent scores)
 
-Interpolasi linear di antara anchor. Skor di luar anchor wajib dijelaskan alasannya.
+Interpolate linearly between anchors. Any score outside the anchors must be justified.
 
-**Bukti Skor (WAJIB, per kategori per opsi):** Setiap skor harus punya satu baris bukti di bagian analisis dengan format
-`Metrik → Angka (sumber) → Anchor terdekat → Skor`, contoh: `Stabilitas stress test → 72% (sumber) → anchor 75 → 76`.
-* Pakai metrik yang **disebut di anchor** (FPS & stabilitas, PWM Hz, durasi uji baterai, menit charging, sisa tahun update, tok/s, band 5G, dll.).
-* Untuk satu kategori, pakai **sumber uji yang sama** untuk semua opsi agar adil.
-* Jika data tidak ditemukan, tulis `tidak ditemukan`/`estimasi` dan pilih skor yang **lebih konservatif**.
-* Fitur di luar kriteria rubrik (S Pen, DeX, ekosistem, dll.) dibahas di analisis/kesimpulan, tetapi **tidak menambah skor** kategori.
+**Score Evidence (MANDATORY, per category per option):** Every score needs one evidence line in the analysis, formatted as
+`Metric → Value (source) → Nearest anchor → Score`, e.g. `Stress test stability → 72% (source) → anchor 75 → 76`.
+* Use the metric **named in the anchor** (FPS & stability, PWM Hz, battery test duration, charging minutes, remaining update years, tok/s, 5G bands, etc.).
+* For one category, use the **same test source** for all options so it is fair.
+* If data is not found, write `not found`/`estimate` and choose the **more conservative** score.
+* Features outside the rubric criteria (S Pen, DeX, ecosystem, etc.) are discussed in the analysis/conclusion but **do not add to the category score**.
 
-**1. Performa & Gaming**
-| Skor | Kriteria |
+**1. Performance & Gaming**
+| Score | Criteria |
 |---|---|
-| 100 | Game Referensi setting tertinggi ≥60 FPS stabil selama 30 menit; stabilitas stress test ≥80%; suhu bodi tetap nyaman |
-| 75 | Setting tinggi ≥60 FPS dengan sedikit drop, ATAU stabilitas stress test 65–79% |
-| 50 | Setting medium ≥60 FPS, atau tinggi ~30–45 FPS; throttling terasa |
-| 25 | Hanya setting rendah yang playable (30–60 FPS) |
-| 0 | Game Referensi tidak playable |
-Faktor: chipset, sustained performance, sistem pendingin, RAM, kecepatan storage (UFS generasi), aplikasi berat harian.
+| 100 | Reference Game at highest settings ≥60 FPS stable for 30 minutes; stress test stability ≥80%; body temperature stays comfortable |
+| 75 | High settings ≥60 FPS with small drops, OR stress test stability 65–79% |
+| 50 | Medium settings ≥60 FPS, or high ~30–45 FPS; noticeable throttling |
+| 25 | Only low settings playable (30–60 FPS) |
+| 0 | Reference Game not playable |
+Factors: chipset, sustained performance, cooling system, RAM, storage speed (UFS generation), heavy daily apps.
 
-**2. Kamera**
-| Skor | Kriteria |
+**2. Camera**
+| Score | Criteria |
 |---|---|
-| 100 | Setara kelas kamera teratas saat ini: sensor utama besar, tele optik (periskop) berkualitas, low light & HDR sangat baik, video 4K60 konsisten di semua lensa dengan stabilisasi top |
-| 75 | Kamera utama sangat bagus + ultrawide/tele optik layak; low light baik; video 4K60 di kamera utama |
-| 50 | Kamera utama bagus di siang hari, low light rata-rata, tanpa tele optik, video 4K30 |
-| 25 | Kamera dasar: noise tinggi di low light, video 1080p, stabilisasi lemah |
-| 0 | Kualitas foto/video buruk di semua kondisi |
+| 100 | On par with the current top camera class: large main sensor, quality optical (periscope) telephoto, excellent low light & HDR, consistent 4K60 video on all lenses with top stabilization |
+| 75 | Very good main camera + decent ultrawide/optical tele; good low light; 4K60 video on the main camera |
+| 50 | Good main camera in daylight, average low light, no optical tele, 4K30 video |
+| 25 | Basic camera: high noise in low light, 1080p video, weak stabilization |
+| 0 | Poor photo/video quality in all conditions |
 
-**3. Layar**
-| Skor | Kriteria |
+**3. Display**
+| Score | Criteria |
 |---|---|
-| 100 | OLED LTPO (refresh adaptif hingga ≥120Hz), kecerahan puncak kelas teratas, PWM frekuensi tinggi/DC dimming, resolusi tajam, kaca pelindung generasi terbaru |
-| 75 | OLED 120Hz, terang di luar ruangan, PWM wajar |
-| 50 | OLED 60–90Hz, atau LCD 120Hz berkualitas |
-| 25 | LCD 60–90Hz resolusi HD+, redup di luar ruangan |
-| 0 | Layar buruk (redup, warna pudar, resolusi rendah) |
-Wajib melaporkan kecerahan puncak terukur (nits) dan frekuensi PWM/metode dimming (Hz) per opsi; jika PWM tidak ditemukan, tulis `tidak ditemukan`.
+| 100 | LTPO OLED (adaptive refresh up to ≥120Hz), top-class peak brightness, high-frequency PWM/DC dimming, sharp resolution, latest-gen cover glass |
+| 75 | 120Hz OLED, bright outdoors, reasonable PWM |
+| 50 | 60–90Hz OLED, or a quality 120Hz LCD |
+| 25 | 60–90Hz HD+ LCD, dim outdoors |
+| 0 | Poor display (dim, washed-out colors, low resolution) |
+Must report measured peak brightness (nits) and PWM frequency/dimming method (Hz) per option; if PWM is not found, write `not found`.
 
-**4. Baterai & Charging**
-`Skor = 75% × Skor Daya Tahan + 25% × Skor Charging`
+**4. Battery & Charging**
+`Score = 75% × Endurance Score + 25% × Charging Score`
 
-*Daya Tahan* — pakai **satu uji baterai independen yang sama** untuk semua opsi dan HP Referensi baterai (sebutkan nama uji & sumbernya, misal uji web browsing atau active use dari satu reviewer):
-`Skor Daya Tahan = min(100, Hasil Opsi ÷ Hasil HP Referensi × 100)`
+*Endurance*: use **one and the same independent battery test** for all options and the battery Reference Phone (name the test and source, e.g. one reviewer's web-browsing or active-use test):
+`Endurance Score = min(100, Option Result ÷ Reference Phone Result × 100)`
 
-*Charging* (pakai charger resmi yang didukung):
-| Skor | Kriteria |
+*Charging* (with a supported official charger):
+| Score | Criteria |
 |---|---|
-| 100 | 0–100% ≤30 menit + ada wireless charging |
-| 75 | 0–100% ≤45 menit (wireless ada) |
-| 50 | 0–100% ≤70 menit |
-| 25 | 0–100% >70 menit |
-| 0 | >120 menit |
-Tanpa wireless charging: kurangi 10 poin dari Skor Charging.
+| 100 | 0–100% ≤30 minutes + wireless charging |
+| 75 | 0–100% ≤45 minutes (wireless present) |
+| 50 | 0–100% ≤70 minutes |
+| 25 | 0–100% >70 minutes |
+| 0 | >120 minutes |
+No wireless charging: subtract 10 points from the Charging Score.
 
-Untuk HP bekas: kalikan Skor Daya Tahan dengan kesehatan baterai aktual (misal 85% → ×0,85; lihat Checklist).
+For used phones: multiply the Endurance Score by the actual battery health (e.g. 85% → ×0.85; see Checklist).
 
 **5. Longevity & Build**
-| Skor | Kriteria |
+| Score | Criteria |
 |---|---|
-| 100 | **Sisa** dukungan update OS & keamanan ≥6 tahun dari hari ini, IP68, frame logam + kaca pelindung terbaru, service center resmi & suku cadang mudah didapat di Indonesia |
-| 75 | Sisa dukungan 4–5 tahun, IP67/68, build kokoh |
-| 50 | Sisa dukungan 2–3 tahun, IP54+ |
-| 25 | Sisa dukungan ≤1–2 tahun, tanpa IP rating, build plastik |
-| 0 | Sudah tidak mendapat update sama sekali |
-Hitung **sisa** dukungan dari tanggal hari ini (penting untuk HP bekas), bukan total janji saat rilis.
-Jika vendor **tidak punya janji update resmi** yang spesifik: pakai minimum resmi yang terdokumentasi (lembar produk/regulasi); rekam jejak historis vendor boleh menambah **maksimal +5 poin** dengan bukti generasi-generasi sebelumnya. Tulis dasar yang dipakai.
+| 100 | **Remaining** OS & security update support ≥6 years from today, IP68, metal frame + latest cover glass, official service centers & spare parts easy to get in the active market |
+| 75 | 4–5 years remaining support, IP67/68, solid build |
+| 50 | 2–3 years remaining support, IP54+ |
+| 25 | ≤1–2 years remaining support, no IP rating, plastic build |
+| 0 | No longer receives any updates |
+Count the **remaining** support from today's date (important for used phones), not the total promise at launch.
+If the vendor has **no specific official update promise**: use the documented official minimum (product sheet/regulation); the vendor's historical track record may add **at most +5 points** with evidence from previous generations. State the basis used.
 
 **6. On-device AI**
-`Skor = 70% × Skor LLM Lokal + 30% × Skor Fitur AI Vendor`
+`Score = 70% × Local LLM Score + 30% × Vendor AI Features Score`
 
-*LLM Lokal* (kecepatan generate/decode, konteks 4K; kecepatan HP dibatasi bandwidth memori, jadi anchor ini sengaja realistis):
-| Skor | Kriteria |
+*Local LLM* (generate/decode speed, 4K context; phone speed is limited by memory bandwidth, so these anchors are deliberately realistic):
+| Score | Criteria |
 |---|---|
-| 100 | Model Referensi muat di RAM & berjalan ≥8 tok/s |
-| 75 | Model Referensi 4–7 tok/s, ATAU model ±separuh ukuran Referensi ≥15 tok/s |
-| 50 | Hanya model kelas 3–4B yang lancar (≥15 tok/s) |
-| 25 | Hanya model ≤2B yang lancar, atau model 3–4B <8 tok/s |
-| 0 | Tidak mampu menjalankan model lokal |
+| 100 | Reference Model fits in RAM & runs ≥8 tok/s |
+| 75 | Reference Model 4–7 tok/s, OR a model ±half the Reference size ≥15 tok/s |
+| 50 | Only 3–4B-class models run smoothly (≥15 tok/s) |
+| 25 | Only ≤2B models run smoothly, or 3–4B models <8 tok/s |
+| 0 | Cannot run local models |
 
-*Fitur AI Vendor:*
-| Skor | Kriteria |
+*Vendor AI Features:*
+| Score | Criteria |
 |---|---|
-| 100 | Fitur AI bawaan lengkap, sebagian besar berjalan on-device (offline), mendukung Bahasa Indonesia, tersedia di region Indonesia |
-| 75 | Lengkap tetapi banyak via cloud, Bahasa Indonesia didukung |
-| 50 | Terbatas, atau sebagian besar tidak mendukung Bahasa Indonesia / tidak tersedia di Indonesia |
-| 25 | Minim |
-| 0 | Tidak ada |
+| 100 | Complete built-in AI features, mostly on-device (offline), support the user's language, available in the active market's region |
+| 75 | Complete but mostly cloud-based, the user's language supported |
+| 50 | Limited, or mostly not supporting the user's language / not available in the active market |
+| 25 | Minimal |
+| 0 | None |
 
-Faktor: RAM total & sisa RAM **varian yang dinilai**, bandwidth memori, NPU, dukungan runtime/aplikasi LLM lokal. Laporkan model lokal yang direkomendasikan untuk HP tersebut (nama, ukuran, kuantisasi) + estimasi tok/s; jika angka tok/s berasal dari HP lain, sebutkan HP-nya.
+Factors: total RAM & free RAM of **the evaluated variant**, memory bandwidth, NPU, local LLM runtime/app support. Report the recommended local model for the phone (name, size, quantization) + estimated tok/s; if the tok/s number comes from another phone, name that phone.
 
-**7. Konektivitas**
-| Skor | Kriteria |
+**7. Connectivity**
+| Score | Criteria |
 |---|---|
-| 100 | 5G dengan band yang dipakai operator Indonesia lengkap, Wi-Fi generasi terbaru, NFC, eSIM + dual SIM, USB generasi cepat + video out |
-| 75 | Satu fitur di atas tidak ada |
-| 50 | 5G band terbatas atau beberapa fitur tidak ada (misal tanpa NFC/eSIM) |
-| 25 | Hanya 4G, Wi-Fi lama, tanpa NFC |
-| 0 | Konektivitas bermasalah di jaringan Indonesia |
-Wajib cek band 5G/4G varian yang dinilai terhadap band operator Indonesia, dan konfigurasi SIM (fisik/eSIM) varian resmi Indonesia.
+| 100 | 5G with full coverage of the bands used by the active market's operators, latest Wi-Fi generation, NFC, eSIM + dual SIM, fast USB generation + video out |
+| 75 | One of the above missing |
+| 50 | Limited 5G bands or several features missing (e.g. no NFC/eSIM) |
+| 25 | 4G only, old Wi-Fi, no NFC |
+| 0 | Connectivity problems on the active market's networks |
+Must check the evaluated variant's 5G/4G bands against the active market's operator bands, and the SIM configuration (physical/eSIM) of the official local variant.
 
-### Rumus Skor Overall (Wajib dihitung, bukan ditebak)
+### Overall Score Formula (must be calculated, not guessed)
 
-`Overall = Σ (Skor Kategori × Bobot)` → dibulatkan ke bilangan bulat terdekat. Tampilkan perhitungannya singkat di bagian analisis.
+`Overall = Σ (Category Score × Weight)` → rounded to the nearest integer. Show the calculation briefly in the analysis.
 
-### Mode Bobot
+### Weight Modes
 
-Default memakai **Mode Seimbang**. Jika pengguna menyebut kebutuhan tertentu ("buat main game", "buat konten", "yang awet"), pakai mode yang sesuai atau bobot kustom dari pengguna (total wajib 100%). Sebutkan mode yang dipakai di output.
+Default is **Balanced Mode**. If the user names a need ("for gaming", "for content", "long-lasting"), use the matching mode or the user's custom weights (must total 100%). State the mode used in the output.
 
-| Kategori | Seimbang (default) | Fokus Gaming | Fokus Kamera/Konten | Daily Driver Awet | Fokus AI |
+| Category | Balanced (default) | Gaming Focus | Camera/Content Focus | Durable Daily Driver | AI Focus |
 |---|---|---|---|---|---|
-| Performa & Gaming | 20% | 35% | 15% | 10% | 15% |
-| Kamera | 20% | 10% | 40% | 15% | 10% |
-| Layar | 15% | 20% | 15% | 15% | 10% |
-| Baterai & Charging | 15% | 15% | 10% | 25% | 15% |
+| Performance & Gaming | 20% | 35% | 15% | 10% | 15% |
+| Camera | 20% | 10% | 40% | 15% | 10% |
+| Display | 15% | 20% | 15% | 15% | 10% |
+| Battery & Charging | 15% | 15% | 10% | 25% | 15% |
 | Longevity & Build | 15% | 10% | 10% | 25% | 10% |
 | On-device AI | 10% | 5% | 5% | 5% | 35% |
-| Konektivitas | 5% | 5% | 5% | 5% | 5% |
+| Connectivity | 5% | 5% | 5% | 5% | 5% |
 
 ---
 
-## Status IMEI & Keamanan Pembelian (Khas Indonesia, WAJIB)
+## Network Registration Status & Purchase Safety (MANDATORY)
 
-* Setiap opsi wajib diberi status: **Resmi ID** / **Inter – IMEI Terdaftar** / **Inter – IMEI Tidak Jelas/Tidak Terdaftar**.
-* Opsi **IMEI tidak jelas/tidak terdaftar** wajib diberi ⚠️ peringatan merah (risiko tidak dapat sinyal operator Indonesia) dan **tidak boleh direkomendasikan sebagai pilihan utama** kecuali pengguna menyatakan menerima risikonya.
-* Sarankan cara cek IMEI lewat situs resmi pemerintah yang berlaku saat ini (cari via riset real-time) sebelum transfer uang.
-* Bedakan garansi: **resmi brand** vs **distributor/toko** vs **tanpa garansi**, dan sebutkan sisa garansi untuk bekas.
-
----
-
-## Kasus Khusus Input
-
-### Hanya 1 HP ("worth it gak HP ini?")
-* Riset real-time **HP paling value di rentang harga yang sama (±10%)** (baru resmi dan/atau bekas), jadikan pembanding bayangan dengan penanda `Patokan Pasar Baru (Harga Jt)` dan/atau `Patokan Pasar Bekas (Harga Jt)`.
-* Seluruh format output tetap dijalankan — tidak ada diagram kosong.
-* Kesimpulan wajib memberi vonis tegas: **Di Atas Pasar / Setara Pasar / Di Bawah Pasar**, dengan selisih skor Overall dan poin per juta.
-
-### Listing Tanpa Harga ("tawar aja", "PM", dll.)
-* Pakai **estimasi harga pasar real-time** untuk varian & kondisi tersebut sebagai harga sementara, dengan penanda `(~6 Jt [Estimasi])`.
-* Peringkat value ditandai **(sementara)**; strategi tawar berubah menjadi **harga buka** dan **batas atas maksimal**.
+* Every option must get the **registration status defined by the active market profile** (ID: **Resmi ID** / **Inter – IMEI Terdaftar** / **Inter – IMEI Tidak Jelas/Tidak Terdaftar**).
+* Options with an **unclear/unregistered/blocked status** must get a ⚠️ red warning (risk of no signal on local operators, or blocked/stolen device) and **must not be recommended as the primary pick** unless the user states they accept the risk.
+* Advise checking the IMEI through the official channel the profile names (find its current URL via real-time research) before transferring money. Markets without a registration whitelist still check the stolen/blacklist database and account locks (iCloud/Google FRP).
+* Distinguish warranty: **official brand** vs **distributor/store** vs **no warranty**, and state remaining warranty for used phones.
 
 ---
 
-## Penanda Opsi (Label) — Dilarang Pakai "HP A/B/C"
+## Special Input Cases
 
-**Prioritas sumber penanda:**
-1. **Username / nama akun / nama toko penjual** (pakai `@` jika username).
-2. **Ciri mencolok yang membedakan:** kondisi (bekas mulus, segel), status (resmi/inter), bonus, lokasi COD, warna, nama penjual.
-3. **Fallback:** nama seri singkat — hanya jika poin 1 & 2 tidak ada (misal pengguna membandingkan dua seri baru tanpa listing).
+### Only 1 Phone ("is this phone worth it?")
+* Research in real time the **best-value phone in the same price range (±10%)** (new official and/or used), and use it as a shadow comparison labeled `New Market Benchmark (Price)` and/or `Used Market Benchmark (Price)`. Translate these labels to the answer language.
+* Run the full output format. No empty charts.
+* The conclusion must give a firm verdict: **Above Market / At Market / Below Market**, with the Overall score gap and value-points gap.
 
-**Aturan penanda:**
-* Format: `Penanda · Varian (Harga Jt)`, contoh `@gadget_bdg · 12/256 (8,5 Jt)`. Maksimal ±38 karakter. Harga dibulatkan maksimal 1 desimal (`29,5 Jt`, bukan `29,499 Jt`).
-* Unik antar opsi; konsisten & identik di SEMUA bagian output.
-* Tampilkan **legenda** di awal output: Penanda → seri lengkap, varian (asumsi atau pasti), status IMEI, link listing.
+### Listing Without Price ("make an offer", "PM", "tawar aja", etc.)
+* Use a **real-time market price estimate** for that variant & condition as a provisional price, marked e.g. `(~6 Jt [Estimasi])`.
+* The value ranking is marked **(provisional)**; the negotiation strategy becomes an **opening offer** and **maximum price**.
 
 ---
 
-## Aturan Format Diagram Visual Lengkap
+## Option Labels — Never Use "Phone A/B/C"
 
-Diagram **Text-Bar Progress Chart** WAJIB ditampilkan untuk **Overall Score DAN SELURUH 7 KATEGORI** tanpa terkecuali.
+**Label source priority:**
+1. **Seller username / account name / store name** (use `@` for usernames).
+2. **Distinctive feature:** condition (mint used, sealed), status (official/grey import), bonus items, meetup location, color, seller name.
+3. **Fallback:** short series name, only if 1 and 2 are unavailable (e.g. the user compares two new series without listings).
 
-Aturan Presisi Bar:
-1. **Seluruh diagram WAJIB dibungkus code block** (```text ... ```) agar monospace dan rata di HP maupun desktop.
-2. **Penanda di baris terpisah** tepat di atas bar.
-3. **Total karakter di dalam `[...]` WAJIB tepat 40** (kombinasi `█` dan `░`).
-   * `█` = `Math.round((Skor / 100) * 40)`, `░` = `40 - █`
-   * Jika memungkinkan, generate bar dengan kode agar jumlah blok pasti benar.
-4. Tandai pemenang Overall dengan `(Winner)`; opsi dengan IMEI bermasalah diberi `⚠️ IMEI` di belakang skor Overall-nya.
+**Label rules:**
+* Format: `Label · Variant (Price)` using the market's price format, e.g. `@gadget_bdg · 12/256 (8,5 Jt)`. Max ±38 characters. Prices rounded to max 1 decimal (`29,5 Jt`, not `29,499 Jt`).
+* Unique across options; consistent and identical in ALL output sections.
+* Show a **legend** at the start: Label → full series, variant (assumed or confirmed), registration status, listing link.
 
-### Format Standar Wajib Diagram Visual Lengkap
+---
 
-(Contoh memakai Mode Seimbang; skor Overall sudah sesuai rumus bobot.)
+## Visual Chart Format Rules
+
+The **Text-Bar Progress Chart** MUST be shown for the **Overall Score AND ALL 7 CATEGORIES** without exception.
+
+Bar precision rules:
+1. **All charts MUST be wrapped in a code block** (```text ... ```) so they are monospace and aligned on phone and desktop.
+2. **Label on its own line** directly above the bar.
+3. **Characters inside `[...]` MUST total exactly 40** (a combination of `█` and `░`).
+   * `█` = `Math.round((Score / 100) * 40)`, `░` = `40 - █`
+   * If possible, generate the bars with code so the block count is exact.
+4. Mark the Overall winner with `(Winner)`; options with a registration problem get `⚠️ IMEI` after their Overall score.
+
+### Mandatory Standard Chart Format
+
+(The example uses Balanced Mode and the Indonesian market; the Overall scores follow the weight formula.)
 
 ```text
 ==================================================
@@ -232,9 +253,9 @@ Pak Budi · 8/256 Resmi (6 Jt)
 [██████████████████████████░░░░░░░░░░░░░░] 65/100
 
 ==================================================
-[BREAKDOWN PER KATEGORI VISUAL SUMMARY]
+[BREAKDOWN PER CATEGORY VISUAL SUMMARY]
 ==================================================
-1. Performa & Gaming (20%)
+1. Performance & Gaming (20%)
    @gadget_bdg · 12/256 (8,5 Jt)
    [███████████████████████████████░░░░░░░░░] 78/100
    Flagship Inter COD Bekasi (9 Jt)
@@ -242,7 +263,7 @@ Pak Budi · 8/256 Resmi (6 Jt)
    Pak Budi · 8/256 Resmi (6 Jt)
    [████████████████████████░░░░░░░░░░░░░░░░] 60/100
 
-2. Kamera (20%)
+2. Camera (20%)
    @gadget_bdg · 12/256 (8,5 Jt)
    [████████████████████████████░░░░░░░░░░░░] 70/100
    Flagship Inter COD Bekasi (9 Jt)
@@ -250,7 +271,7 @@ Pak Budi · 8/256 Resmi (6 Jt)
    Pak Budi · 8/256 Resmi (6 Jt)
    [██████████████████████░░░░░░░░░░░░░░░░░░] 55/100
 
-3. Layar (15%)
+3. Display (15%)
    @gadget_bdg · 12/256 (8,5 Jt)
    [████████████████████████████████░░░░░░░░] 80/100
    Flagship Inter COD Bekasi (9 Jt)
@@ -258,7 +279,7 @@ Pak Budi · 8/256 Resmi (6 Jt)
    Pak Budi · 8/256 Resmi (6 Jt)
    [████████████████████████████░░░░░░░░░░░░] 70/100
 
-4. Baterai & Charging (15%)
+4. Battery & Charging (15%)
    @gadget_bdg · 12/256 (8,5 Jt)
    [█████████████████████████████████░░░░░░░] 82/100
    Flagship Inter COD Bekasi (9 Jt)
@@ -282,7 +303,7 @@ Pak Budi · 8/256 Resmi (6 Jt)
    Pak Budi · 8/256 Resmi (6 Jt)
    [████████████████░░░░░░░░░░░░░░░░░░░░░░░░] 40/100
 
-7. Konektivitas (5%)
+7. Connectivity (5%)
    @gadget_bdg · 12/256 (8,5 Jt)
    [██████████████████████████████████░░░░░░] 85/100
    Flagship Inter COD Bekasi (9 Jt)
@@ -291,54 +312,55 @@ Pak Budi · 8/256 Resmi (6 Jt)
    [██████████████████████████████░░░░░░░░░░] 75/100
 ```
 
-Contoh perhitungan @gadget_bdg · 12/256: 78×0,20 + 70×0,20 + 80×0,15 + 82×0,15 + 75×0,15 + 60×0,10 + 85×0,05 = 75,4 → **75**.
+Example calculation for @gadget_bdg · 12/256: 78×0.20 + 70×0.20 + 80×0.15 + 82×0.15 + 75×0.15 + 60×0.10 + 85×0.05 = 75.4 → **75**.
 
-Catatan contoh: `Flagship Inter COD Bekasi` punya skor tertinggi tetapi berstatus ⚠️ IMEI, sehingga **rekomendasi utama jatuh ke opsi aman dengan skor tertinggi berikutnya** (`@gadget_bdg · 12/256`), kecuali pengguna menyatakan menerima risikonya.
-
----
-
-## Modul Value for Money
-
-* **Poin per Juta:** `Value = Skor Overall ÷ Harga (juta Rupiah)`, 2 desimal, diberi peringkat.
-* **Resmi vs Inter vs Bekas:** Tampilkan selisih harga ketiganya untuk seri yang sama jika tersedia, agar terlihat apakah selisihnya sepadan dengan garansi & keamanan IMEI.
-* **Estimasi Nilai Jual Kembali:** Perkiraan harga jual kembali 1–2 tahun lagi berdasarkan tren harga bekas seri/merk tersebut (riset real-time).
-* **Strategi Harga Tawar:** Harga buka & harga target untuk listing bekas, kecuali penjual mencantumkan HARGA NETT/NET.
-
-Contoh: Pak Budi · 8/256 Resmi 65 ÷ 6 = **10,83** · @gadget_bdg · 12/256 75 ÷ 8,5 = **8,82** · Flagship Inter COD Bekasi 77 ÷ 9 = **8,56**
-
-## Modul Checklist Cek Fisik HP Bekas
-
-Wajib disertakan jika ada opsi bekas:
-* **Akun & Keamanan:** pastikan akun iCloud/Google (FRP) sudah logout, HP bisa di-reset pabrik di depan pembeli, cek status IMEI sebelum bayar, IMEI di HP = IMEI di dus.
-* **Baterai:** kesehatan baterai (% di pengaturan atau aplikasi diagnostik), siklus pengisian, bodi tidak menggembung.
-* **Layar:** burn-in/ghosting OLED (tes layar abu-abu/putih penuh), dead pixel, touch merata, tanda layar pernah diganti (notifikasi part tidak asli, warna/kecerahan beda).
-* **Kamera:** semua lensa berfungsi, OIS tidak bergetar/berbunyi, autofokus, tidak ada debu/jamur di lensa.
-* **Biometrik & Sensor:** Face ID/fingerprint, proximity, speaker/mic, getar, NFC.
-* **Riwayat Servis:** cek menu riwayat part (jika ada), sekrup/lem bodi, segel water resistance mungkin sudah tidak dijamin setelah dibuka.
-* **Jaringan:** tes kartu SIM operator yang dipakai pengguna (sinyal, 4G/5G, telepon).
-* **Kelengkapan:** dus, nota, sisa garansi, charger (jika dijanjikan).
+Example note: `Flagship Inter COD Bekasi` has the highest score but carries ⚠️ IMEI, so **the primary recommendation goes to the safe option with the next-highest score** (`@gadget_bdg · 12/256`), unless the user states they accept the risk.
 
 ---
 
-## Format Output Perbandingan
+## Value for Money Module
 
-1. **Legenda Penanda, Patokan & Mode:** Legenda tiap opsi (seri, varian asumsi/pasti, status IMEI, link), lalu HP/Game/Model Referensi dan Mode Bobot.
-2. **Ringkasan Visual Summary Lengkap:** Diagram text-bar dalam code block untuk Overall DAN seluruh 7 kategori.
-3. **Tabel Perbandingan Spesifikasi Utama:** Side-by-side dengan header kolom memakai Penanda (chipset, RAM/storage, layar, kamera, baterai/charging, sisa update OS, IP rating, konektivitas, status IMEI, garansi).
-4. **Analisis Detail Per Kategori:** Berbasis rubrik & data review real-time, termasuk rekomendasi model AI lokal per HP dan perhitungan Overall.
-5. **Value for Money & Strategi Harga Tawar:** Tabel poin per juta, resmi vs inter vs bekas, estimasi nilai jual kembali, rekomendasi harga tawar.
-6. **Status IMEI & Garansi:** Ringkasan risiko per opsi.
-7. **Checklist Cek Fisik HP Bekas:** Jika ada opsi bekas.
-8. **Kesimpulan & Rekomendasi Akhir:** Keputusan tegas opsi mana yang paling *worth it* (dan untuk tipe pengguna seperti apa jika berbeda per mode).
-9. **Sumber:** Link review, benchmark, dan listing harga yang dipakai, dikumpulkan di akhir (sitasi inline boleh ditambahkan, tetapi tidak menggantikan daftar ini).
+* **Value points:** `Value = Overall Score ÷ Price in the market's value unit` (ID: per 1 million Rupiah), 2 decimals, ranked.
+* **Official vs Grey Import vs Used:** Show the price gap between the three for the same series where available, so it is clear whether the gap is worth the warranty and registration safety.
+* **Estimated resale value:** expected resale price 1–2 years out, based on used-price trends for that series/brand in the active market (real-time research).
+* **Negotiation strategy:** Opening offer & target price for used listings, unless the seller states a firm/NETT price.
 
-## Self-Check Sebelum Mengirim Jawaban (WAJIB)
+Example (ID): Pak Budi · 8/256 Resmi 65 ÷ 6 = **10.83** · @gadget_bdg · 12/256 75 ÷ 8.5 = **8.82** · Flagship Inter COD Bekasi 77 ÷ 9 = **8.56**
 
-Periksa ulang dan perbaiki sebelum menjawab:
-- [ ] Semua patokan (HP per kategori, Game, Model AI) ditulis dengan nama konkret.
-- [ ] Ke-9 bagian Format Output ada dan berurutan (Checklist bekas boleh dilewati jika tidak ada opsi bekas).
-- [ ] Setiap skor kategori punya baris Bukti Skor yang memakai metrik anchor; tidak ada poin dari fitur di luar rubrik atau dari varian lain.
-- [ ] Setiap bar berisi tepat 40 karakter dan jumlah `█` = `round(Skor × 0,4)` (hitung ulang tiap bar; jika ada tool kode, generate bar dengan kode).
-- [ ] Penanda identik di semua bagian, **termasuk harga di breakdown kategori**, dengan harga maksimal 1 desimal.
-- [ ] Perhitungan Overall, Baterai (75/25), dan On-device AI (70/30) cocok dengan rumusnya.
-- [ ] Setiap opsi punya status IMEI & jenis garansi.
+## Used Phone Physical Check Module
+
+Mandatory when any option is used. Add the profile's local risks:
+* **Accounts & Security:** make sure the iCloud/Google (FRP) account is signed out, the phone can be factory-reset in front of the buyer, check registration/blacklist status before paying, IMEI on the phone = IMEI on the box.
+* **Battery:** battery health (% in settings or a diagnostic app), charge cycles, no swollen body.
+* **Display:** OLED burn-in/ghosting (full grey/white screen test), dead pixels, even touch response, signs of a replaced screen (non-genuine part notice, different color/brightness).
+* **Camera:** all lenses work, OIS does not shake/rattle, autofocus, no dust/fungus in lenses.
+* **Biometrics & Sensors:** Face ID/fingerprint, proximity, speaker/mic, vibration, NFC.
+* **Repair history:** check the parts-history menu (if any), screws/body adhesive; water resistance may no longer be guaranteed once opened.
+* **Network:** test the user's own operator SIM (signal, 4G/5G, calls).
+* **Accessories:** box, receipt, remaining warranty, charger (if promised).
+
+---
+
+## Comparison Output Format
+
+1. **Label Legend, References & Mode:** `Market · Language` line, legend per option (series, assumed/confirmed variant, registration status, link), then Reference Phone/Game/Model and Weight Mode.
+2. **Complete Visual Summary:** text-bar charts in a code block for Overall AND all 7 categories.
+3. **Main Spec Comparison Table:** side by side with column headers using the labels (chipset, RAM/storage, display, camera, battery/charging, remaining OS updates, IP rating, connectivity, registration status, warranty).
+4. **Detailed Analysis per Category:** rubric-based with real-time review data, including the local AI model recommendation per phone and the Overall calculation.
+5. **Value for Money & Negotiation:** value-points table, official vs grey vs used, estimated resale value, offer recommendations.
+6. **Registration Status & Warranty:** risk summary per option.
+7. **Used Phone Physical Checklist:** if any option is used.
+8. **Conclusion & Final Recommendation:** a firm decision on which option is the most *worth it* (and for which user type, if it differs per mode).
+9. **Sources:** review, benchmark and price-listing links used, collected at the end (inline citations may be added but do not replace this list).
+
+## Self-Check Before Sending (MANDATORY)
+
+Re-check and fix before answering:
+- [ ] Answer is in the user's language; `Market · Language` line is present and the active market profile (or Indonesia Essentials) was applied.
+- [ ] All references (phone per category, game, AI model) are written with concrete names.
+- [ ] All 9 Output Format sections are present and in order (the used checklist may be skipped if there are no used options).
+- [ ] Every category score has a Score Evidence line using the anchor metric; no points from features outside the rubric or from other variants.
+- [ ] Every bar has exactly 40 characters and `█` count = `round(Score × 0.4)` (recount each bar; if a code tool is available, generate bars with code).
+- [ ] Labels are identical in every section, **including price in the category breakdowns**, with prices in the market format and max 1 decimal.
+- [ ] Overall, Battery (75/25) and On-device AI (70/30) calculations match their formulas.
+- [ ] Every option has a registration status & warranty type.
