@@ -5,7 +5,8 @@ Shared by `compare-pc` and `compare-hp`. Facts stamped "(as of <month year>)" ar
 ## Format
 * **Currency & price format:** listings write full prices with dot thousands and comma decimals (`R$ 2.138,99`); media use the compact form for thousands (`R$ 18,5 mil`). In analyses use `R$ 2,1 mil` (comma decimal, max 1 decimal); below R$ 1 mil use `R$ 850`.
 * **Value unit:** points per R$ 1 mil (`Score ÷ Price in R$ thousands`).
-* **Estimate marker:** `(~R$ 2,1 mil [Estimativa])`.
+* **Estimate marker:** `(≈R$ 2,1 mil [Estimativa])`.
+* **Which price:** use the listing's headline price for labels and value; mention the Pix/à vista price in negotiation. Round thousands are written `R$ 5 mil` (no `,0`). Value math uses the exact listing price.
 
 ## Price Sources
 * **New:** Mercado Livre (largest e-commerce by audience, ~16% share, then Shopee and Amazon.com.br, as of Jan 2026), Magazine Luiza, Casas Bahia, brand stores. **PC parts:** KaBuM! (Magalu group), Pichau, Terabyte.
@@ -14,7 +15,7 @@ Shared by `compare-pc` and `compare-hp`. Facts stamped "(as of <month year>)" ar
 * Distinguish **nacional/homologado** (official, local warranty), **importado** and **usado/seminovo**. Imports are heavily taxed: under Remessa Conforme, Imposto de Importação is **60% minus a US$ 30 deduction for US$ 50–3.000**, plus state ICMS; outside the program 60% flat (as of May 2026). A phone or PC part bought abroad therefore costs far more than its foreign sticker price.
 
 ## Electricity (compare-pc)
-* **Tariff:** set per distributor by ANEEL. Residential B1 base tariff (before ICMS/PIS/Cofins, public-lighting fee and bandeira) ranges ~**R$ 0,70–1,06/kWh** among major distributors, e.g. Enel CE 0,702, CPFL Paulista 0,739, Copel 0,768, Enel SP 0,789, Light 0,881, Cemig 0,903, Enel RJ 1,061 (ANEEL data of 31 Oct 2026). Taxes push the billed price higher: use the user's distributor and bill when possible.
+* **Tariff:** set per distributor by ANEEL. Residential B1 base tariff (before ICMS/PIS/Cofins, public-lighting fee and bandeira) ranges ~**R$ 0,70–1,06/kWh** among major distributors, e.g. Enel CE 0,702, CPFL Paulista 0,739, Copel 0,768, Enel SP 0,789, Light 0,881, Cemig 0,903, Enel RJ 1,061 (ANEEL data of 31 Oct 2026). Taxes push the billed price higher: use the user's distributor and bill when possible. Otherwise estimate **billed ≈ B1 ÷ (1 − ICMS − PIS/Cofins)**, with PIS/Cofins ≈4–6% and ICMS by state (e.g. SP 18%, RJ 20%, MG 18%, DF 12% up to 200 kWh / 20% above, MA 23%) (field test, Dec 2026; *verify*); that is ≈25–40% above B1. Use the **buyer's** city for tariff and outlet voltage.
 * **Bandeira tarifária:** **verde in Dec 2026** (no surcharge, 3rd green month after amarela May–Sep 2026); January 2027 flag is announced ~23 Dec 2026. 2026 surcharges per 100 kWh: amarela R$ 1,885 · vermelha P1 R$ 4,46 · vermelha P2 R$ 7,87.
 * **Mains voltage varies by city (127 V or 220 V):** e.g. São Paulo (capital), Rio, BH, Curitiba, Salvador 127 V; Brasília, Fortaleza, Recife 220 V; outlets can differ within a city (ANEEL has a per-municipality lookup). Check the PSU/charger is bivolt (100–240 V) or matches the outlet.
 
@@ -28,6 +29,8 @@ Shared by `compare-pc` and `compare-hp`. Facts stamped "(as of <month year>)" ar
 * **How to check:** IMEI (`*#06#`, check every IMEI on dual-SIM) in **Celular Seguro** (MJSP app/web, gov.br login) → "Consultar Celulares com Restrição" ([gov.br/mj page](https://www.gov.br/mj/pt-br/acesso-a-informacao/acoes-e-programas/celular-seguro/consultar-celulares-com-restricao)): queries the Cadastro Nacional de Celulares com Restrição (Celular Seguro + Anatel + police reports). Anatel's Celular Legal IMEI lookup (via gov.br/anatel, *verify* URL) returns Regular / Restrição de uso / Impedido. Homologation: Anatel SCH search in Mosaico (`sistemas.anatel.gov.br/mosaico`) by homologation number, model or brand (*verify*: Anatel's new "Certifica" system is replacing SCH).
 
 ## Local Used-Market Risks
+* **Labels:** OLX hides seller usernames publicly; use feature/city labels. Seller reputation signals: "Vendas concluídas", "Tempo médio de despacho", "Informações verificadas".
+* **2026 prices:** used DDR4/DDR5 RAM and new laptops rose sharply in 2026 (e.g. 32GB DDR4 kits ≈R$ 1.100–1.400 on OLX) (field test, Dec 2026; *verify*); price RAM separately when valuing bundles.
 * **PC:** smuggled electronics from Paraguay (frequent seizures at Foz do Iguaçu) sold without warranty or nota fiscal; PSU/charger voltage mismatch (127 vs 220 V).
 * **Phones:** very high theft (~792 mil phones robbed/stolen in 2025, ~95/hour, Anuário FBSP 2026) feeding cheap resale; iCloud/FRP-locked units; counterfeit iPhones; "vitrine"/used units sold as new; smuggled non-homologated imports.
 * **Payment scams (OLX etc.):** fake Pix receipts (incl. scheduled-then-cancelled Pix), fake intermediary, fake OLX emails; account takeovers growing. Confirm funds in the bank app before handing over goods; Pix is instant. Meet in a safe public place.

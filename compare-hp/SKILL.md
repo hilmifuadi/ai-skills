@@ -13,6 +13,7 @@ Evaluate one or compare several phones/smartphones (new or used) for the user's 
 * **Market detection** (first match wins):
   1. Market/country named by the user.
   2. Currency, marketplace, city or seller details in the listings (e.g. `Rp`/`Jt`/Tokopedia → ID, `₹`/Cashify → IN, `R$`/Mercado Livre → BR, `Rs`/PKR/"PTA approved" → PK, `₦`/Jiji/"London-used" → NG, `₱`/Carousell PH → PH).
+     Domains count too: `.co.id`/tokopedia → ID, `olx.in`/cashify → IN, `.com.br`/`olx.com.br`/mercadolivre → BR, `olx.com.pk`/harib → PK, `.ng`/jiji.ng → NG, `.ph`/tipidpc/`carousell.ph` → PH. "OLX" alone is ambiguous: use the domain or city.
   3. The user's language (Indonesian → ID, Portuguese → BR, Urdu → PK, Tagalog/Filipino → PH).
   4. Still unclear → ask one short question. If the user does not answer, use ID.
 * **Load the market profile** `markets/<code>.md` from this skill's folder (`id`, `in`, `br`, `pk`, `ng`, `ph`). If you cannot read local files, fetch `https://raw.githubusercontent.com/hilmifuadi/ai-skills/main/compare-hp/markets/<code>.md`. Markets without a profile use `markets/_generic.md`.
@@ -26,7 +27,7 @@ Evaluate one or compare several phones/smartphones (new or used) for the user's 
 * **Value unit:** points per 1 million Rupiah (`Skor ÷ Harga Jt`).
 * **Price sources:** Shopee, Tokopedia/TikTok Shop, Lazada, Blibli (prefer Official Store/Mall listings), brand stores; used: Tokopedia/Shopee used listings, OLX, Facebook Marketplace (highest scam risk). Bukalapak no longer sells physical goods. Distinguish **resmi**, **inter**, **BM** (unregistered IMEI) and **bekas** prices.
 * **Operators:** Telkomsel, Indosat Ooredoo Hutchison, XLSmart (XL + Smartfren merger, 2025); all run commercial 5G. Check n40 and n3 first, then 2,6 GHz and 700 MHz (verify current bands via research).
-* **Registration statuses:** **Resmi ID** / **Inter – IMEI Terdaftar** / **Inter – IMEI Tidak Jelas/Tidak Terdaftar** (⚠️ for the last). Unregistered IMEIs get no local signal. Check via Bea Cukai's IMEI page (beacukai.go.id/imei); Kemenperin's public checker closed in Sep 2025. Bea Cukai registration is free, so paid "unlock IMEI" services are a scam.
+* **Registration statuses:** **Resmi ID** / **Inter – IMEI Terdaftar** / **Inter – IMEI Tidak Jelas/Tidak Terdaftar** (⚠️ for the last). Unregistered IMEIs get no local signal. Bea Cukai's IMEI page (beacukai.go.id/imei) only covers phones registered via the baggage/shipment route; Resmi ID units have had no public checker since Kemenperin's closed in Sep 2025, so verify them with the official box/receipt and a local-SIM test before paying. Bea Cukai registration is free, so paid "unlock IMEI" services are a scam.
 
 ## Deep Research & Current Data (MANDATORY)
 
@@ -60,7 +61,7 @@ Ask the user only if an assumption would drastically change the final recommenda
 
 Determine via real-time research and write in the output:
 * **Reference Phone:** the strongest flagship available at analysis time (may differ per category, e.g. camera king ≠ battery king).
-* **Reference Game:** the heaviest mobile game currently used as a benchmark.
+* **Reference Game:** the most demanding mobile game that has published sustained (≈30-minute) tests for the evaluated phones; name a heavier title only if data exists for all options.
 * **Reference On-device AI Model:** the **largest/best** open-weights model that **fits in the RAM of the phone with the most RAM on the market** at Q4 quantization, with 4K-token context and ≥4GB RAM left for the system. Do not pick a small model just because its data is available.
 
 All references **must be written with concrete names** (phone name per category, game title, model name + size + quantization), not descriptions like "the best camera flagship".
@@ -114,14 +115,15 @@ Must report measured peak brightness (nits) and PWM frequency/dimming method (Hz
 *Charging* (with a supported official charger):
 | Score | Criteria |
 |---|---|
-| 100 | 0–100% ≤30 minutes + wireless charging |
-| 75 | 0–100% ≤45 minutes (wireless present) |
-| 50 | 0–100% ≤70 minutes |
-| 25 | 0–100% >70 minutes |
-| 0 | >120 minutes |
+| 100 | 0–100% ≤30 minutes |
+| 75 | 45 minutes |
+| 50 | 70 minutes |
+| 25 | 95 minutes |
+| 0 | ≥120 minutes |
+Interpolate between these points.
 No wireless charging: subtract 10 points from the Charging Score.
 
-For used phones: multiply the Endurance Score by the actual battery health (e.g. 85% → ×0.85; see Checklist).
+For used phones: multiply the Endurance Score by the actual battery health (e.g. 85% → ×0.85; see Checklist). If health is not disclosed, use 85%, mark it `[Estimate]` and tell the user how to read it on that phone.
 
 **5. Longevity & Build**
 | Score | Criteria |
@@ -132,7 +134,8 @@ For used phones: multiply the Endurance Score by the actual battery health (e.g.
 | 25 | ≤1–2 years remaining support, no IP rating, plastic build |
 | 0 | No longer receives any updates |
 Count the **remaining** support from today's date (important for used phones), not the total promise at launch.
-If the vendor has **no specific official update promise**: use the documented official minimum (product sheet/regulation); the vendor's historical track record may add **at most +5 points** with evidence from previous generations. State the basis used.
+If the vendor has **no specific official update promise**: use the documented official minimum (product sheet/regulation); the vendor's historical track record may add **up to +15 points** when the latest OS release still supports devices ≥5 years old or ≥3 previous generations got support beyond the documented minimum (cite the compatibility list). A device that still receives the current major OS counts as ≥1 year remaining. State the basis used.
+Update support sets the anchor; build (IP rating, materials, local service/parts) may move the score ±10 within it.
 
 **6. On-device AI**
 `Score = 70% × Local LLM Score + 30% × Vendor AI Features Score`
@@ -165,7 +168,7 @@ Factors: total RAM & free RAM of **the evaluated variant**, memory bandwidth, NP
 | 50 | Limited 5G bands or several features missing (e.g. no NFC/eSIM) |
 | 25 | 4G only, old Wi-Fi, no NFC |
 | 0 | Connectivity problems on the active market's networks |
-Must check the evaluated variant's 5G/4G bands against the active market's operator bands, and the SIM configuration (physical/eSIM) of the official local variant.
+Must check the evaluated variant's 5G/4G bands against the active market's operator bands, and the SIM configuration (physical/eSIM) of the official local variant. Score Connectivity on hardware; registration and carrier-lock risk is expressed through the registration status (no double penalty).
 
 ### Overall Score Formula (must be calculated, not guessed)
 
@@ -174,6 +177,8 @@ Must check the evaluated variant's 5G/4G bands against the active market's opera
 ### Weight Modes
 
 Default is **Balanced Mode**. If the user names a need ("for gaming", "for content", "long-lasting"), use the matching mode or the user's custom weights (must total 100%). State the mode used in the output.
+
+**Which mode:** a single primary use ("pra jogar", "for LLM", "buat foto") → that mode. A primary + a secondary use → the primary's mode (or custom weights if the user gives them). Several uses with equal weight ("everyday, photos, some gaming") → Balanced, and show the closest focused mode's Overall in the conclusion; if the winner changes between them, say so.
 
 | Category | Balanced (default) | Gaming Focus | Camera/Content Focus | Durable Daily Driver | AI Focus |
 |---|---|---|---|---|---|
@@ -189,8 +194,9 @@ Default is **Balanced Mode**. If the user names a need ("for gaming", "for conte
 
 ## Network Registration Status & Purchase Safety (MANDATORY)
 
-* Every option must get the **registration status defined by the active market profile** (ID: **Resmi ID** / **Inter – IMEI Terdaftar** / **Inter – IMEI Tidak Jelas/Tidak Terdaftar**).
-* Options with an **unclear/unregistered/blocked status** must get a ⚠️ red warning (risk of no signal on local operators, or blocked/stolen device) and **must not be recommended as the primary pick** unless the user states they accept the risk.
+* Every option must get the **registration status defined by the active market profile** (ID: **Resmi ID** / **Inter – IMEI Terdaftar** / **Inter – IMEI Tidak Jelas/Tidak Terdaftar**). Use the profile's tiers exactly.
+* Only the profile's **⚠️ tier** (unregistered, blocked, stolen, carrier-locked, failed check) gets the ⚠️ red warning and **must not be the primary pick** unless the user states they accept the risk.
+* A **caution/unverified** tier (e.g. a check the buyer can only run in person) can be the primary pick, but only conditionally: "buy only if the official check passes in front of you".
 * Advise checking the IMEI through the official channel the profile names (find its current URL via real-time research) before transferring money. Markets without a registration whitelist still check the stolen/blacklist database and account locks (iCloud/Google FRP).
 * Distinguish warranty: **official brand** vs **distributor/store** vs **no warranty**, and state remaining warranty for used phones.
 
@@ -203,8 +209,15 @@ Default is **Balanced Mode**. If the user names a need ("for gaming", "for conte
 * Run the full output format. No empty charts.
 * The conclusion must give a firm verdict: **Above Market / At Market / Below Market**, with the Overall score gap and value-points gap.
 
+
+### Listing Red Flags & Missing Info
+* **Seller red flags** (negative rating, mislabelled condition such as "New" on a used unit, location mismatch, prepay-only shipping, price far below market) do not change scores, but if the top option has any, the recommendation becomes **conditional** ("buy only face-to-face after testing") and the conclusion names a safe **Plan B**.
+* **Ambiguous or contradictory specs** in the listing (e.g. GPU without VRAM size, two different CPUs named): score the weaker variant, flag it in the legend and add a "verify in person" checklist item.
+* **Component not stated** (PSU, RAM speed, battery health, etc.): score it conservatively as unknown, list it as a must-verify item and use it as a negotiation lever.
+* **Bundle priced more than 25% below its parts/market value:** treat it as possible bait until verified in person, and say so.
+
 ### Listing Without Price ("make an offer", "PM", "tawar aja", etc.)
-* Use a **real-time market price estimate** for that variant & condition as a provisional price, marked e.g. `(~6 Jt [Estimasi])`.
+* Use a **real-time market price estimate** for that variant & condition as a provisional price, marked e.g. `(≈6 Jt [Estimasi])`.
 * The value ranking is marked **(provisional)**; the negotiation strategy becomes an **opening offer** and **maximum price**.
 
 ---
@@ -212,12 +225,12 @@ Default is **Balanced Mode**. If the user names a need ("for gaming", "for conte
 ## Option Labels — Never Use "Phone A/B/C"
 
 **Label source priority:**
-1. **Seller username / account name / store name** (use `@` for usernames).
+1. **Seller username / account name / store name** (use `@` only for real handles; for display names or stores use `Name · Feature`).
 2. **Distinctive feature:** condition (mint used, sealed), status (official/grey import), bonus items, meetup location, color, seller name.
 3. **Fallback:** short series name, only if 1 and 2 are unavailable (e.g. the user compares two new series without listings).
 
 **Label rules:**
-* Format: `Label · Variant (Price)` using the market's price format, e.g. `@gadget_bdg · 12/256 (8,5 Jt)`. Max ±38 characters. Prices rounded to max 1 decimal (`29,5 Jt`, not `29,499 Jt`).
+* Format: `Label · Variant (Price)` using the market's price format, e.g. `@gadget_bdg · 12/256 (8,5 Jt)`. Max ±42 characters. Prices rounded to max 1 decimal unless the market profile says otherwise (`29,5 Jt`, not `29,499 Jt`).
 * Unique across options; consistent and identical in ALL output sections.
 * Show a **legend** at the start: Label → full series, variant (assumed or confirmed), registration status, listing link.
 
@@ -233,7 +246,7 @@ Bar precision rules:
 3. **Characters inside `[...]` MUST total exactly 40** (a combination of `█` and `░`).
    * `█` = `Math.round((Score / 100) * 40)`, `░` = `40 - █`
    * If possible, generate the bars with code so the block count is exact.
-4. Mark the Overall winner with `(Winner)`; options with a registration problem get `⚠️ IMEI` after their Overall score.
+4. Mark the Overall winner with `(Winner)`; options in the profile's ⚠️ tier get `⚠️ IMEI` after their Overall score.
 
 ### Mandatory Standard Chart Format
 
@@ -321,11 +334,13 @@ Example note: `Flagship Inter COD Bekasi` has the highest score but carries ⚠�
 ## Value for Money Module
 
 * **Value points:** `Value = Overall Score ÷ Price in the market's value unit` (ID: per 1 million Rupiah), 2 decimals, ranked.
-* **Official vs Grey Import vs Used:** Show the price gap between the three for the same series where available, so it is clear whether the gap is worth the warranty and registration safety.
+* **Official vs Grey Import vs Used:** Show the price gap between the profile's price tiers for the same series where available (e.g. NG: brand-new / UK-used / Nigerian-used), so it is clear whether the gap is worth the warranty and registration safety. If the profile defines an effective price (e.g. PK: price + PTA tax), the value ranking uses it.
 * **Estimated resale value:** expected resale price 1–2 years out, based on used-price trends for that series/brand in the active market (real-time research).
-* **Negotiation strategy:** Opening offer & target price for used listings, unless the seller states a firm/NETT price.
+* **Negotiation strategy:** Opening offer & target price for used listings. For a firm/NETT price, say whether it is worth it and give walk-away conditions. For fixed-price retailers/refurbishers, give the best member/coupon price and use the return window as the test period.
+* **Approximations:** write `≈`, never a bare `~`, outside code blocks (two `~` on a line render as strikethrough in Markdown). Keep `~` inside URLs and code.
+* **Decimals:** value points and prices use the active market's decimal separator (ID/BR: comma, e.g. `5,71`).
 
-Example (ID): Pak Budi · 8/256 Resmi 65 ÷ 6 = **10.83** · @gadget_bdg · 12/256 75 ÷ 8.5 = **8.82** · Flagship Inter COD Bekasi 77 ÷ 9 = **8.56**
+Example (ID): Pak Budi · 8/256 Resmi 65 ÷ 6 = **10,83** · @gadget_bdg · 12/256 75 ÷ 8,5 = **8,82** · Flagship Inter COD Bekasi 77 ÷ 9 = **8,56**
 
 ## Used Phone Physical Check Module
 
@@ -350,7 +365,7 @@ Mandatory when any option is used. Add the profile's local risks:
 5. **Value for Money & Negotiation:** value-points table, official vs grey vs used, estimated resale value, offer recommendations.
 6. **Registration Status & Warranty:** risk summary per option.
 7. **Used Phone Physical Checklist:** if any option is used.
-8. **Conclusion & Final Recommendation:** a firm decision on which option is the most *worth it* (and for which user type, if it differs per mode).
+8. **Conclusion & Final Recommendation:** a firm decision on which option is the most *worth it* (and for which user type, if it differs per mode); conditional with a Plan B when the top option has seller red flags or a caution-tier status.
 9. **Sources:** review, benchmark and price-listing links used, collected at the end (inline citations may be added but do not replace this list).
 
 ## Self-Check Before Sending (MANDATORY)
@@ -361,6 +376,8 @@ Re-check and fix before answering:
 - [ ] All 9 Output Format sections are present and in order (the used checklist may be skipped if there are no used options).
 - [ ] Every category score has a Score Evidence line using the anchor metric; no points from features outside the rubric or from other variants.
 - [ ] Every bar has exactly 40 characters and `█` count = `round(Score × 0.4)` (recount each bar; if a code tool is available, generate bars with code).
-- [ ] Labels are identical in every section, **including price in the category breakdowns**, with prices in the market format and max 1 decimal.
+- [ ] Labels are identical in every section, **including price in the category breakdowns**, with prices in the market format (max 1 decimal unless the profile says otherwise).
+- [ ] No bare `~` outside code (use `≈`); decimals use the market's separator.
+- [ ] ⚠️ only for the profile's ⚠️ tier; caution-tier picks are worded as conditional.
 - [ ] Overall, Battery (75/25) and On-device AI (70/30) calculations match their formulas.
 - [ ] Every option has a registration status & warranty type.

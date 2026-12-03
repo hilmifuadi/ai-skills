@@ -5,7 +5,7 @@ Shared by `compare-pc` and `compare-hp`. Build the missing market details yourse
 ## Format
 * **Currency & price format:** local currency with its symbol, shortened to thousands/millions (`k`/`M` or the local convention), max 1 decimal.
 * **Value unit:** points per a round local amount worth roughly USD 50–100 (state the unit in the value table).
-* **Estimate marker:** `(~Price [Estimate])`, in the answer language.
+* **Estimate marker:** `(≈Price [Estimate])`, in the answer language.
 
 ## Price Sources
 * Research the country's top new-retail sites and its most used secondhand marketplaces/forums. List what you used.

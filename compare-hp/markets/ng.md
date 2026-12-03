@@ -3,14 +3,15 @@
 Shared by `compare-pc` and `compare-hp`. Facts marked *verify* change often: re-confirm them with real-time research at analysis time. Concrete figures below are dated "(as of …)".
 
 ## Format
-* **Currency & price format:** Naira, `₦450k` below one million, `₦1.2M` from one million (max 1 decimal).
+* **Currency & price format:** Naira; below one million round to the nearest ₦1k (`₦495k`), from one million use 1 decimal (`₦1.2M`).
 * **Value unit:** points per ₦100,000 (`Score ÷ (Price ÷ 100,000)`); ₦100k ≈ US$70–75 (as of Nov 2026).
-* **Estimate marker:** `(~₦450k [Estimate])`.
+* **Estimate marker:** `(≈₦450k [Estimate])`.
+* **Price tiers for the value module:** Official = brand-new from Slot/Pointek/brand stores; Grey = brand-new imported ("sealed foreign"); Used = UK-used (tokunbo) and Nigerian-used, quoted separately.
 * **Volatility:** official NFEM rate moved ~₦1,346–1,388/US$ within Nov 2026; parallel market ~₦1,445–1,470 (as of Nov 2026). Import-driven gadget prices track the dollar: date prices and use only recent listings. *verify*
 
 ## Price Sources
 * **New:** phone/electronics chains Slot (~90 stores) and Pointek (21 outlets), also Phonemart, 3CHUB (Transsion), Spectrum (as of Oct 2025); online Jumia and Konga; brand stores.
-* **Used:** Jiji (largest classifieds site, strong in used phones/electronics), Computer Village, Ikeja (Lagos's big ICT market: new, used and repairs), Nairaland "Technology Market" forum (anecdotal, scam stories).
+* **Used:** dealer web stores with stable pages and posted warranties (e.g. Revenes, Ziggatech, UKUsedNG, Mikee Gadget); price checks: Jiji's "Market price" band, Umoja "Price check" (field test, Dec 2026; *verify*). Store prices can change within minutes: quote the time seen. Jiji (largest classifieds site, strong in used phones/electronics; blocks headless browsers), Computer Village, Ikeja (Lagos's big ICT market: new, used and repairs), Nairaland "Technology Market" forum (anecdotal, scam stories).
 * **Terms:** **"UK-used" = "London-used"** = owned abroad then imported (label says origin, not condition; often applied to any foreign-used import). **Tokunbo** = Yoruba umbrella word for foreign-used imports (UK-used, US-used…). **"Nigerian-/Naija-used"** = previously owned and resold locally. **Refurbished** = repaired/restored, may have replaced parts. Grade/condition matters more than the label; quote each category separately.
 
 ## Electricity (compare-pc)
@@ -23,7 +24,7 @@ Shared by `compare-pc` and `compare-hp`. Facts marked *verify* change often: re-
 * **Operators:** MTN and Airtel run 5G on **3.5 GHz (n78)** (MTN & Mafab won 3.5 GHz in Dec 2021; Airtel bought 100 MHz in Jan 2023); MTN leads 5G use, Airtel >1,000 5G sites in 2026. **Glo: no 5G** (only MNO without it). **T2** (9mobile, rebranded Aug 2025): no 5G launch announced; Ookla shows a small T2 5G share (few observations). Mafab: status unclear (as of Nov 2026). *verify*
 * **Device regime (live since 7 Oct 2026):** NCC Device Management System + CEIR + Type Approval. Importers/dealers must register each IMEI before sale. Buyer check: dial `*#06#` for IMEI, then **`*315#`** (option 1, free), portal ncc.gov.ng/DeviceChecker, or helpline 315; check **both IMEIs** on dual-SIM.
   * Phones on a Nigerian network before 7 Oct 2026 are auto-verified (grandfathered). Personal imports: usable 30 cumulative days/yr unverified, then must be verified (via 315, travel history) or risk disconnection.
-  * Enforcement started: 1.58M fake/cloned IMEIs on new SIMs restricted 1–24 Nov 2026 (24 h grace after SMS alert); no date yet for full enforcement on unverified shelf stock (as of Nov 2026).
+  * Enforcement started: >3.5M device-SIM connections restricted by 2 Dec 2026 (mostly older phones with fake/invalid IMEIs moved to new SIMs; counts are connections, not handsets) (field test, Dec 2026; *verify*) (24 h grace after SMS alert); no date yet for full enforcement on unverified shelf stock (as of Nov 2026).
   * Stolen phones: report theft (operator + police + NCC with IMEI and proof of ownership); once verified, the IMEI is blocked on all Nigerian networks. NCC has no detailed public procedure.
   * NIN–SIM linkage is SIM-level (lines barred over unverified NIN, 2024), separate from device status.
 * **Statuses:**
@@ -34,6 +35,7 @@ Shared by `compare-pc` and `compare-hp`. Facts marked *verify* change often: re-
 
 ## Local Used-Market Risks
 * **Phones:** foreign-stolen "London-used" units (a UK-used iPhone bought in Lagos was later seized as stolen in the UK); iCloud Activation Lock appearing after reset/update; carrier-locked UK/US units; repaired/repackaged phones with swapped parts sold as UK-used; prices far below market; buyers lured to unsafe meet-ups. **Post-7 Oct 2026 imports:** bulk London-used/tokunbo stock is not grandfathered; dealer must verify it, and unverified units can be cut off after 30 cumulative days. "Not yet verified" on a fresh import = don't buy until the dealer fixes it.
+* **SIM configuration reveals origin:** eSIM-only iPhone = US unit (high carrier-lock risk); dual nano-SIM iPhone = HK/China unit; "UK-used" labels often ignore this. MTN/Airtel/Glo issue eSIMs in-store with NIN only.
 * **PC/laptops:** locally refurbished or damaged laptops relabelled "UK-used", bait-and-switch, downgraded RAM, fake chargers (vendor guides & forum reports, anecdotal).
 * **Culture:** bargaining is normal; meet at a known shop, power on and test with your own SIM, run `*315#` before paying, insist on receipt/warranty.
 
