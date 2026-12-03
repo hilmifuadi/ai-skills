@@ -1,152 +1,124 @@
 <p align="center">
-  <img src="./assets/banner.svg" alt="ai-skills — mana yang paling worth it?" width="100%">
+  <img src="./assets/banner-id.png" alt="Mana yang beneran worth it?" width="100%">
 </p>
 
 <p align="center">
-  <b>Berhenti buka 20 tab cuma buat milih PC atau HP bekas.</b><br>
-  Lempar screenshot listing ke AI, biar dia yang riset, ngitung, dan kasih vonis.
+  <b>Bahasa Indonesia</b> · <a href="./README.en.md">English</a>
 </p>
 
-<p align="center">
-  <sub><b>Built for Indonesia 🇮🇩, secondhand-market-aware for India 🇮🇳, Brazil 🇧🇷, Pakistan 🇵🇰, Nigeria 🇳🇬 &amp; the Philippines 🇵🇭. Answers in your language.</b></sub>
-</p>
+Pernah nggak kebetulan nemu PC atau HP second yang kelihatannya oke, terus kepikiran "ini worth to buy nggak ya?"
 
-<p align="center">
-  <a href="#-cara-pakai"><img alt="Claude" src="https://img.shields.io/badge/Claude-✓-D97757?style=for-the-badge"></a>
-  <a href="#-cara-pakai"><img alt="ChatGPT" src="https://img.shields.io/badge/ChatGPT-✓-10A37F?style=for-the-badge"></a>
-  <a href="#-cara-pakai"><img alt="Gemini" src="https://img.shields.io/badge/Gemini-✓-4285F4?style=for-the-badge"></a>
-  <a href="./LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-FFB547?style=for-the-badge"></a>
-</p>
+Apalagi PC rakitan, tiap komponen punya harga sendiri. Nyarinya satu-satu itu capek banget. Buka Tokopedia, Shopee, FB Marketplace, FJB, YouTube, ujung-ujungnya malah tambah bingung.
 
----
+Belum lagi kalau tipenya sama tapi speknya beda. RTX 3080 + RAM 32GB atau RTX 4060 Ti + monitor 240Hz? Menang mana? Bonus monitornya itu dihitung berapa?
 
-## 😵 Kenal nggak sama situasi ini?
+Terus ada juga jebakan spek: RTX 3060 8GB (bukan yang 12GB), laptop keren tapi TGP-nya rendah, HP inter yang IMEI-nya nggak terdaftar, GPU cakep tapi ternyata bekas mining. Pas COD juga bingung harus cek apa aja, nawarnya berapa.
 
-Nemu PC/HP bekas yang kelihatannya oke, terus mulai deh:
+Jadi gw bikin skill AI buat ngerjain semua itu. Skill ini bisa dipakai di AI mana aja (Gemini, Claude, ChatGPT, dan lain-lain). Kalian tinggal kirim screenshot listing-nya, nanti AI yang riset pakai data asli dari marketplace, forum, dan situs review.
 
-- **Tab di mana-mana.** Tokopedia, Shopee, FB Marketplace, grup jual-beli, YouTube benchmark, forum… semua dibuka cuma buat satu listing.
-- **Harga pasaran nggak jelas.** Satu seller pasang 5,5 Jt, yang lain 8,5 Jt, barangnya sama. Ini murah atau kemahalan?
-- **Spek beda-beda, susah dibandingin.** RTX 3080 + RAM 32GB vs RTX 4060 Ti + monitor 240Hz. Mana yang menang? Monitornya dihitung berapa?
-- **Jebakan yang baru ketahuan belakangan.** RTX 3060 *8GB* (bukan 12GB), laptop dengan TGP rendah, HP inter yang IMEI-nya nggak terdaftar, GPU bekas mining.
-- **Takut salah waktu COD.** Harus cek apa aja? Nawar berapa?
+## Dapetnya apa aja
 
-Ujung-ujungnya cuma satu pertanyaan:
+- **Skor 0–100 per kategori**, pakai rubrik yang sama setiap kali, jadi nggak asal tebak. Ada bukti angka benchmark-nya juga.
+- **Analisa kebutuhan.** Butuh buat apa? Local AI, game AAA kayak GTA VI, kamera buat konten, video editing, kerja dengan data gede? Tulis aja di prompt, misal "fokus di game", nanti bobot skornya ikut berat ke situ.
+- **Value for money.** Harga ketengan komponen inti vs harga paketan seller, poin per juta rupiah, sampai strategi nawar di harga berapa. Kecuali seller udah tulis harga nett ya, jangan malah nawar.
+- **Estimasi biaya listrik per bulan** buat PC, plus longevity: masih bisa di-upgrade atau udah mentok (misal power supply-nya kurang kuat).
+- **Rekomendasi final** yang tegas. Biasanya walaupun udah tahu faktanya, kita masih bingung milih. Langsung lihat aja bagian ini.
+- **Checklist COD.** Takut GPU-nya udah lelah bekas mining? Simpan checklist-nya, bawa tools-nya, biar pas ketemu seller udah siap.
 
-> ## **"Jadi… yang mana yang paling worth it?"**
+Ada dua skill:
 
-## ✨ Solusinya: kasih ke AI, terima beres
-
-Skill di repo ini ngajarin AI cara menilai kayak **teman yang ngerti hardware dan paham pasar Indonesia**. Konsisten, ada angkanya, dan nggak asal tebak.
-
-| Yang biasanya kamu kerjain manual | Yang dikerjain skill ini |
-|---|---|
-| Buka puluhan situs buat cek harga | Riset harga pasaran Indonesia real-time (baru, bekas, resmi, inter) |
-| Nebak-nebak mana yang lebih kencang | **Skor 0–100** per kategori pakai rubrik tetap + bukti benchmark |
-| Bingung paket plus monitor itu worth it atau nggak | **Harga ketengan vs paket** dan **poin per juta rupiah** |
-| Nggak tahu harus nawar berapa | **Harga buka, target deal, batas atas** |
-| Lupa ngecek ini-itu waktu COD | **Checklist cek fisik** barang bekas (GPU, baterai, IMEI, dll.) |
-| Ragu sama keputusan sendiri | **Vonis tegas**: pilih yang mana, dan buat tipe pengguna seperti apa |
-
-### Skill yang tersedia
-
-| Skill | Buat apa | Kategori yang dinilai |
+| Skill | Buat apa | Yang dinilai |
 |---|---|---|
-| 🖥️ [`compare-pc`](./compare-pc/SKILL.md) | PC rakitan & laptop, baru/bekas | Local LLM, AAA Gaming, Render 4K, Multitasking, Upgradability + biaya listrik |
-| 📱 [`compare-hp`](./compare-hp/SKILL.md) | HP baru/bekas, bisa cuma sebut merk/seri | Performa, Kamera, Layar, Baterai, Longevity, On-device AI, Konektivitas + status IMEI |
+| [`compare-pc`](./compare-pc/SKILL.md) | PC rakitan dan laptop, baru atau bekas | Local LLM, game AAA, render 4K, multitasking, upgradability, biaya listrik |
+| [`compare-hp`](./compare-hp/SKILL.md) | HP baru atau bekas, bisa cuma sebut merk/seri | Performa, kamera, layar, baterai, longevity, on-device AI, konektivitas, status IMEI |
 
-### 🌍 Paham pasar bekas di 6 negara
+## Contohnya kayak gini
 
-Jawaban selalu ngikut bahasamu, dan pasarnya dideteksi otomatis dari mata uang, marketplace, atau bahasa yang kamu pakai. Tiap negara punya profil sendiri (format harga, sumber harga, tarif listrik, operator, dan cek registrasi HP):
+Ini 4 listing PC bekas dari Threads, dibandingin pakai satu prompt.
 
-| Pasar | Cek khas yang dijalankan |
-|---|---|
-| 🇮🇩 Indonesia | Cek IMEI Bea Cukai (CEIR), resmi vs inter vs BM, tarif PLN per golongan |
-| 🇮🇳 India | Cek KYM/CEIR Sanchar Saathi, IMEI hasil tamper, tarif listrik per negara bagian |
-| 🇧🇷 Brazil | Homologasi Anatel, cek HP curian Celular Seguro, bandeira tarifária, voltase 127/220 V |
-| 🇵🇰 Pakistan | PTA/DIRBS (8484), pajak PTA paspor vs CNIC, HP patched/JV, load-shedding |
-| 🇳🇬 Nigeria | Cek IMEI NCC (*315#), "London-used" vs "Naija-used", tarif Band A–E NERC |
-| 🇵🇭 Filipina | Openline vs locked (GPP), blokir IMEI curian NTC, tarif Meralco |
-
-Negara lain tetap jalan pakai profil generik. Mau negaramu punya profil sendiri? [Buka issue atau PR](https://github.com/hilmifuadi/ai-skills/issues).
-
-<details>
-<summary><b>🇬🇧 In English</b></summary>
-<br>
-
-Agent skills that turn your AI into a friend who knows hardware **and** your local secondhand market. Send screenshots or links of used PC or phone listings and get 0–100 rubric scores, local market prices, value per local currency, an offer price, and a used-hardware checklist, in your own language.
-
-Built for Indonesia, with secondhand-market profiles for India, Brazil, Pakistan, Nigeria and the Philippines (IMEI/PTA/Anatel registration checks, local marketplaces, electricity tariffs). Other countries use a generic profile. Usage is the same as below: `/compare-pc`, `/compare-hp`, or *"Use the compare-pc skill from https://github.com/hilmifuadi/ai-skills to compare [listings]"*.
-</details>
-
-## 🎬 Contoh nyata: 4 listing PC bekas, 1 prompt
-
-**1. Kirim screenshot listing dan satu kalimat.** Udah, itu aja.
+**Kirim screenshot sama satu kalimat.** Udah, itu aja.
 
 <p align="center"><img src="./assets/demo/1.png" alt="Prompt: screenshot 4 listing + 'pakai skill compare-pc, bandingkan'" width="600"></p>
 
-**2. Langsung dapet skor yang gampang dibaca.**
+**Skornya langsung kelihatan.**
 
-<p align="center"><img src="./assets/demo/2.png" alt="Overall benchmark score summary" width="640"></p>
+<p align="center"><img src="./assets/demo/2.png" alt="Ringkasan skor overall" width="640"></p>
 
-**3. Spek berdampingan, jebakan langsung kelihatan** (misal RTX 3060 *8GB* yang bus-nya cuma 128-bit).
+**Spek dijejerin, jebakannya ketahuan** (misalnya RTX 3060 8GB yang bus-nya cuma 128-bit).
 
 <p align="center"><img src="./assets/demo/4.png" alt="Tabel perbandingan spesifikasi" width="720"></p>
 
-**4. Value per rupiah, harga ketengan, dan strategi nawar.**
+**Value per rupiah, harga ketengan, sama strategi nawar.**
 
 <p align="center"><img src="./assets/demo/6.png" alt="Tabel value for money" width="720"></p>
-<p align="center"><img src="./assets/demo/8.png" alt="Harga ketengan vs paket & strategi tawar" width="640"></p>
+<p align="center"><img src="./assets/demo/8.png" alt="Harga ketengan vs paket dan strategi tawar" width="640"></p>
 
-**5. Vonis akhir yang jelas.**
+**Terus rekomendasi akhirnya.**
 
-<p align="center"><img src="./assets/demo/10.png" alt="Kesimpulan & rekomendasi akhir" width="720"></p>
+<p align="center"><img src="./assets/demo/10.png" alt="Kesimpulan dan rekomendasi akhir" width="720"></p>
 
 <details>
-<summary><b>Lihat hasil lengkapnya</b> (breakdown kategori, upgradability, analisis Local LLM, biaya listrik, checklist COD)</summary>
+<summary><b>Lihat hasil lengkapnya</b> (breakdown kategori, upgradability, analisa local LLM, biaya listrik, checklist COD)</summary>
 <br>
 <p align="center"><img src="./assets/demo/3.png" alt="Breakdown per kategori" width="640"></p>
-<p align="center"><img src="./assets/demo/11.png" alt="Breakdown Upgradability &amp; Longevity" width="640"></p>
-<p align="center"><img src="./assets/demo/5.png" alt="Analisis detail & rekomendasi Local LLM" width="640"></p>
+<p align="center"><img src="./assets/demo/11.png" alt="Breakdown upgradability dan longevity" width="640"></p>
+<p align="center"><img src="./assets/demo/5.png" alt="Analisa detail dan rekomendasi local LLM" width="640"></p>
 <p align="center"><img src="./assets/demo/7.png" alt="Estimasi biaya listrik bulanan" width="720"></p>
 <p align="center"><img src="./assets/demo/9.png" alt="Checklist cek fisik barang bekas" width="640"></p>
 </details>
 
-<sub>Nama akun penjual di screenshot sudah disamarkan. Contoh di atas dijalankan di Gemini; skill yang sama juga jalan di Claude dan ChatGPT.</sub>
+<sub>Nama akun penjual di screenshot udah disamarkan. Contoh ini pakai Gemini dengan effort high, AI gratisan yang semua orang punya. Gw tes juga di Claude, analisanya lebih dalam dan nemu beberapa hal yang kelewat sama Gemini, tapi rasio skor dan hasil akhirnya sama.</sub>
 
-## 🚀 Cara Pakai
+## Cara pakai
 
-**Paling gampang (agent mana aja yang bisa baca web):** tinggal bilang
+Paling gampang, paste ini ke AI kalian:
 
 ```text
-Pakai skill compare-pc dari https://github.com/hilmifuadi/ai-skills, bandingkan [screenshot / link listing]
+Pakai skill compare-pc dari https://github.com/hilmifuadi/ai-skills, bandingkan [screenshot / link listing]. Kebutuhanku buat ...
 ```
 
-Ganti `compare-pc` jadi `compare-hp` buat HP. Contoh: *"bandingin iPhone flagship terbaru vs Android flagship terbaru"*.
+Buat HP, ganti `compare-pc` jadi `compare-hp`. Bisa juga cuma sebut serinya, misal "bandingin iPhone 15 Pro sama Galaxy S24 bekas".
 
-**Claude Code.** Pasang global sekali, langsung kepakai terus:
+Lebih aman kirim screenshot daripada link, soalnya kadang AI nggak dibolehin buka sosmed kayak Threads atau Facebook.
+
+**Claude Code.** Pasang sekali, kepakai terus:
 
 ```bash
 git clone https://github.com/hilmifuadi/ai-skills.git
 cp -r ai-skills/compare-pc ai-skills/compare-hp ~/.claude/skills/
 ```
 
-Abis itu panggil `/compare-pc` / `/compare-hp`, atau langsung minta bandingin spesifikasi.
+Habis itu tinggal panggil `/compare-pc` atau `/compare-hp`.
 
-**Claude.ai.** Download folder skill, zip, terus upload lewat menu **Settings → Skills**.
+**Claude.ai.** Download folder skill-nya, zip, terus upload di **Settings → Skills**.
 
-### Tips biar hasilnya makin tajam
+### Tips
 
-- Sebut kebutuhanmu, misal *"buat main game"*, *"buat local LLM"*, atau *"yang awet"*. Bobot penilaian bakal disesuaikan.
-- Sertakan harga dan nama seller kalau ada. Kalau listing-nya "tawar aja", harga pasar bakal diestimasi otomatis.
-- Cuma punya 1 listing? Tanya *"worth it gak?"*. Skill bakal nyari patokan pasar di harga yang sama.
+- Pakai model AI yang bagus dan setting effort-nya high, biar risetnya dalam. Gw pernah sekali pakai, AI-nya riset sampai 175+ sumber. Untung yang riset AI, kalau gw sendiri sih ogah.
+- Setelah enter, tinggal duduk manis. Nanti AI-nya yang kirim hasil riset.
+- Cuma punya satu listing? Tanya aja "worth it nggak?". Skill-nya bakal nyari pembanding di harga yang sama.
+- Listing-nya "tawar aja" tanpa harga? Nggak apa-apa, harga pasarnya bakal diestimasi.
+- Buat seller juga berguna, biar tahu harga jualnya udah pas atau belum, sama apa kelebihan dan kekurangan barangnya.
 
-## ⭐ Suka? Bantu kasih star!
+## Bukan cuma Indonesia
 
-Kalau skill ini nyelametin kamu dari salah beli (atau sekadar dari 20 tab browser), **kasih ⭐ ke repo ini**. Star bikin skill ini lebih gampang ditemuin orang lain yang lagi galau milih PC/HP.
+Skill ini dibikin buat pasar Indonesia, tapi sekarang juga paham pasar bekas di India, Brazil, Pakistan, Nigeria, dan Filipina. Jawabannya ngikut bahasa kalian, dan pasarnya ketebak sendiri dari mata uang atau marketplace di listing.
 
-Punya ide kategori baru, nemu skor yang aneh, atau mau skill buat barang lain (monitor? kamera? motor?)
-👉 [Buka issue](https://github.com/hilmifuadi/ai-skills/issues). Masukan dari hasil tes nyata paling berharga.
+| Pasar | Yang dicek |
+|---|---|
+| Indonesia | Cek IMEI Bea Cukai, resmi vs inter vs BM, tarif PLN per golongan |
+| India | Cek IMEI CEIR / Sanchar Saathi, IMEI hasil oprekan, tarif listrik per negara bagian |
+| Brazil | Homologasi Anatel, cek HP curian lewat Celular Seguro, voltase 127/220 V |
+| Pakistan | Status PTA (cek lewat 8484), pajak PTA, HP patched, pemadaman bergilir |
+| Nigeria | Cek IMEI NCC (*315#), "London-used" vs "Naija-used", tarif listrik Band A–E |
+| Filipina | Openline vs locked, blokir IMEI HP curian dari NTC, tarif Meralco |
 
----
+Contoh hasil di negara-negara itu ada di [README versi English](./README.en.md). Negara lain tetap bisa, pakai profil generik.
 
-<sub>Skor adalah penilaian berbasis rubrik + data publik, bukan uji lab. Tetap cek barangnya langsung sebelum bayar ya. · Lisensi [MIT](./LICENSE)</sub>
+## Terakhir
+
+Kalau udah pakai, tinggalin jejak ya. Kasih bintang di repo ini, atau [buka issue](https://github.com/hilmifuadi/ai-skills/issues) kalau ada kendala, saran, atau mau pamer hasil kalian pakai skill ini. Gw juga pengen lihat.
+
+Penjual jujur, pembeli jujur, jual beli berkah.
+
+<sub>Skor ini penilaian pakai rubrik dan data publik, bukan uji lab. Tetap cek barangnya langsung sebelum bayar. · Lisensi [MIT](./LICENSE)</sub>
