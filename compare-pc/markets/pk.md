@@ -3,14 +3,15 @@
 Shared by `compare-pc` and `compare-hp`. Facts dated "(as of …)" are volatile: re-verify them via real-time research at analysis time.
 
 ## Format
-* **Currency & price format:** Rupees, `Rs 85k` below one lakh, `Rs 1.5 lakh` from one lakh (max 1 decimal). Local media print full figures (`Rs 563,999`) or "lakh" in prose.
+* **Currency & price format:** Rupees, `Rs 85k` below one lakh, `Rs 1.05 lakh` from one lakh (**max 2 decimals**, as OLX prints "Rs 1.05 Lac"; 1 decimal would make Rs 1,05,000 and Rs 1,10,000 look the same). Local media print full figures (`Rs 563,999`) or "lakh" in prose.
 * **Value unit:** points per Rs 10,000 (`Score ÷ (Price ÷ 10,000)`).
-* **Estimate marker:** `(~Rs 85k [Estimate])`.
+* **Estimate marker:** `(≈Rs 85k [Estimate])`.
+* **Effective price:** labels show the listing price; the value table adds an "Effective (incl. PTA tax)" column and the value ranking uses it. Use the CNIC tax route for phones bought locally; the passport route only applies within 60 days of the buyer's own arrival.
 
 ## Price Sources
 * **New phones:** official brand stores/distributors, Daraz, PriceOye (phone-focused e-tailer), ProPakistani/PhoneWorld price pages.
 * **New PC parts:** Daraz, PC e-tailers such as CZone and Galaxy Computers (*verify* they're still current), physical markets.
-* **Used:** OLX Pakistan (biggest classifieds; its mobile category also carries new units), Facebook Marketplace/buy-sell groups, Daraz "Like New".
+* **Used:** OLX Pakistan (biggest classifieds; its mobile category also carries new units; blocks automated access, readable via search caches), Harib (harib.com.pk: aggregated shop listings with PTA status badges and tax estimates; prices may be stale) (field test, Dec 2026; *verify*), Facebook Marketplace/buy-sell groups, Daraz "Like New".
 * **Physical markets:** Hafeez Centre & Hall Road (Lahore); Saddar mobile market/Star City & Techno City (Karachi).
 * Distinguish **PTA approved**, **non-PTA** and **used** prices. Most of the gap is the PTA/FBR tax.
 
@@ -29,14 +30,15 @@ Shared by `compare-pc` and `compare-hp`. Facts dated "(as of …)" are volatile:
 * **Statuses (DIRBS):**
   * **Compliant (PTA Approved/Registered)**: safe, provided the model in the 8484 reply matches the phone and every IMEI (SIM 2/eSIM too) is Compliant.
   * **Non-PTA (valid IMEI, unregistered)**: caution. Works **60 days** from first use on a local SIM, then gets blocked unless the PTA tax is paid. Visiting overseas Pakistanis and foreigners can use **TMRS**: 1 device tax-free for 120 days from arrival, per visit. Add the tax to the effective price. Working on a SIM today does not prove registration.
+  * **Carrier-locked "JV" (any PTA status)**: ⚠️ never the primary pick. Local SIMs and eSIMs are rejected until the foreign carrier unlocks it, and paying PTA tax does not unlock it, so effective price = n/a. Check Settings › General › About › Carrier Lock = "No SIM restrictions".
   * **Blocked / Stolen / invalid (non-GSMA) IMEI / patched or CPID / model mismatch / only one IMEI paid**: ⚠️ never the primary pick.
 * **How to check:** dial `*#06#` (don't trust the box) and SMS each IMEI to **8484**, or use the DVS app or DIRBS web (dirbs.pta.gov.pk). The IMEI on the box must match the phone. Tax is paid via a PSID from DIRBS or `*8484#`.
-* **PTA tax:** FBR duties/taxes on customs value by USD slab, ~40% average plus fixed duties/levies (FBR to NA committee, Jun 2026; snippet only); passport rate < CNIC rate. Finance Act 2026-27 cut RD/ACD (Sep 2026). Used-phone values: Valuation Ruling 2070/2026 (Apr 2026, up to +175% on older models). Example: iPhone 17 Pro Max ≈ Rs 204,954 passport / Rs 225,449 CNIC (Jul 2026). Always look up the exact model.
-* **eSIM:** no documented loophole. eSIM IMEIs are checked and blocked like physical ones.
+* **PTA tax:** FBR duties/taxes on customs value by USD slab, ~40% average plus fixed duties/levies (FBR to NA committee, Jun 2026; snippet only); passport rate < CNIC rate. Finance Act 2026-27 cut RD/ACD (Sep 2026). Used-phone values: Valuation Ruling 2070/2026 (Apr 2026, up to +175% on older models). Example: iPhone 17 Pro Max ≈ Rs 204,954 passport / Rs 225,449 CNIC (Jul 2026). Always look up the exact model. Online calculators disagree by up to 2× because they use different FBR values: show a range, and tell the buyer to confirm the exact duty by IMEI on FBR WeBOC ("Mobile Device Duty Information") or by generating the DIRBS PSID before paying (field test, Dec 2026; *verify*).
+* **eSIM:** no documented loophole. eSIM IMEIs are checked and blocked like physical ones. US-model iPhones from the 14 onward are eSIM-only: check the buyer's operator supports eSIM for it.
 
 ## Local Used-Market Risks
 * **PC:** old ex-mining RX 570/580s are sold widely at Hafeez/Techno City, plus relabelled "RX 580 2048SP" cards (really RX 570s). Verify with GPU-Z and a real game test, check the fans, and repaste. Watch for hardware stressed by voltage swings.
-* **Phones:** **patched/CPID** (IMEI rooted, masked or borrowed from a cheaper taxed phone; illegal, blockable anytime or after an OS update; 8484 often names a different model), **JV** (carrier-locked imports run via Gevey/"Turbo SIM"), **stolen phones re-IMEI'd** in repair shops (Karachi arrests, Nov 2026), cloned/fake devices (PTA: buy from reputable sellers with original box + warranty, distrust too-cheap prices).
+* **Phones:** **patched/CPID** (IMEI rooted, masked or borrowed from a cheaper taxed phone; illegal, blockable anytime or after an OS update; 8484 often names a different model), **JV** (carrier-locked imports run via Gevey/"Turbo SIM"), **"X months SIM time"** in a listing (most likely someone else's 120-day TMRS registration, paired to their SIM and not transferable: treat as non-PTA and verify with 8484), **stolen phones re-IMEI'd** in repair shops (Karachi arrests, Nov 2026), cloned/fake devices (PTA: buy from reputable sellers with original box + warranty, distrust too-cheap prices).
 * **Culture:** bargaining is normal. Meet in person and check PTA status on every IMEI before paying.
 
 ## Sources

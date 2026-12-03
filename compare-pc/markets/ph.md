@@ -4,8 +4,8 @@ Shared by `compare-pc` and `compare-hp`. Facts marked *verify* or "(as of …)" 
 
 ## Format
 * **Currency & price format:** Pesos, `₱25k` (max 1 decimal, e.g. `₱27.5k`). From one million use `₱1.2M`.
-* **Value unit:** points per ₱1,000 (`Score ÷ Price in ₱ thousands`).
-* **Estimate marker:** `(~₱25k [Estimate])`.
+* **Value unit:** points per ₱10,000 (`Score ÷ (Price ÷ 10,000)`).
+* **Estimate marker:** `(≈₱25k [Estimate])`.
 
 ## Price Sources
 * **New (online):** Shopee, TikTok Shop, Lazada; Shopee leads (≈55% of the big-3 GMV in 2025), TikTok Shop ≈29%, Lazada ≈16% (as of Apr 2026). Prefer official brand stores (Shopee Mall / LazMall) over third-party sellers.
@@ -14,7 +14,7 @@ Shared by `compare-pc` and `compare-hp`. Facts marked *verify* or "(as of …)" 
 * Distinguish **official PH**, **imported/grey (e.g. Japan/US/HK units)** and **used** prices.
 
 ## Electricity (compare-pc)
-* **Meralco (Metro Manila & nearby):** ₱15.5510/kWh for a typical 200 kWh household (Nov 2026; up ₱0.4895 from ₱15.0615 in Oct). Meralco adjusts monthly: *verify* the current month.
+* **Meralco (Metro Manila & nearby):** ₱15.5510/kWh for a typical 200 kWh household (Nov 2026; up ₱0.4895 from ₱15.0615 in Oct). Meralco adjusts monthly and announces the new rate around the 2nd week of the month: *verify* it, and before the announcement use the previous month's rate and say so.
 * **Elsewhere:** local electric cooperative / distribution utility; rates vary widely. National average residential ≈₱12.43/kWh, highest on-grid ₱16.57 (Southern Leyte EC) (as of Jun 2026, DOE data). PH rates were the highest in Southeast Asia that month.
 
 ## Network & Registration (compare-hp)
@@ -34,6 +34,8 @@ Shared by `compare-pc` and `compare-hp`. Facts marked *verify* or "(as of …)" 
 ## Local Used-Market Risks
 * **Phones (Greenhills/online):** stolen or blacklisted units (often can't update because security was bypassed), replaced non-original screens/batteries (iPhone: check True Tone and Parts & Service History; 100% battery health on a used unit suggests a swap), fake "brand new" sealed old stock with replicated shrink-wrap, GPP-unlocked units sold as "openline".
 * **Online scams:** misrepresentation/non-delivery is the top PH marketplace scam (Carousell 2025 data); also the "pa-abono rider"/commission overpayment scam and Facebook Marketplace "middleman" scams (PNP-ACG warning).
+* **TipidPC:** shows seller ratings (+x/−y); its Condition field is self-declared and unreliable (e.g. "New" on a 2024 build). Treat a negative rating as a seller red flag.
+* **2026 prices:** RAM/SSD prices ran ≈3–4× mid-2025 levels through 2026 (field test, Dec 2026; *verify*); price RAM and SSD separately when valuing bundles.
 * **PC/laptops:** water-damaged units sold as "as is" are a known defect complaint; inspect for corrosion. (No PH-specific source found for ex-mining GPUs; treat as a generic check.)
 * **Culture:** mall meetups and haggling are normal; check Facebook Marketplace prices before haggling; get a receipt and a short (e.g. 7-day) shop warranty; never full-prepay unknown sellers.
 

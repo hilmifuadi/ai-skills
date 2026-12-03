@@ -5,10 +5,12 @@ Shared by `compare-pc` and `compare-hp`. Facts dated "(as of …)" are volatile:
 ## Format
 * **Currency & price format:** Rupees with Indian digit grouping (`₹1,29,900`). In prose: `₹45k` below one lakh, `₹1.2L` from one lakh (1 lakh = ₹1,00,000; max 1 decimal).
 * **Value unit:** points per ₹10,000 (`Score ÷ (Price ÷ 10,000)`).
-* **Estimate marker:** `(~₹45k [Estimate])`.
+* **Estimate marker:** `(≈₹45k [Estimate])`.
 
 ## Price Sources
 * **New:** brand stores and brand-authorised sellers on Amazon.in/Flipkart (Samsung warns unauthorised marketplace sellers may ship refurbished, pre-activated or counterfeit units as new; Jan 2025), Croma, Reliance Digital. PC parts: Nehru Place (Delhi), Ritchie Street (Chennai), Lamington Road (Mumbai), SP Road (Bengaluru), also CTC (Hyderabad).
+* **Used PC parts/builds:** OLX (Computers & Laptops), TechEnclave Market/Classifieds, r/hwswapindia, r/hardwareswapindia; Computify's used-GPU price list as a reference (field test, Dec 2026; *verify*). OLX shows display names, not handles.
+* **Fixed-price refurbishers** (Cashify, ControlZ, Amazon Renewed): no haggling; quote the member/coupon price and use the return window as the test period.
 * **Used/refurbished:** Cashify (largest organised refurbished seller), ControlZ, GREST, Budli; Amazon Renewed (Amazon-certified units only since Mar 2025); OLX for private sales. Both Amazon and Flipkart dropped third-party refurbished phones in 2025; whether Flipkart still lists refurbished phones to consumers is unclear: check live.
 * Organised refurbished phone market grew 13% YoY in H1 2026 (Counterpoint, as of Sep 2026).
 * Distinguish **Indian official** (brand India warranty + GST invoice), **imported** and **used/refurbished** prices.
@@ -18,8 +20,8 @@ Shared by `compare-pc` and `compare-hp`. Facts dated "(as of …)" are volatile:
 * **Reference points (as of Dec 2026):**
   * Delhi: ₹3.00 (0–200) / 4.50 / 6.50 / 7.00 / ₹8.00 per kWh (>1,200) from the DERC FY2021-22 schedule, still in force (no newer DERC tariff order), plus monthly PPAC ~17–19% (Nov 2026); GNCTD subsidy makes ≤200 units free.
   * Karnataka (BESCOM etc.): flat ₹5.80/kWh energy charge for FY2025-26 and FY2026-27, plus fixed charge per kW (KERC, Mar 2025).
-  * Maharashtra (MSEDCL): approved average residential billing rate ~₹9.7/kWh for FY2025-26, ~₹7.3 for 1–100 units (all-in, MERC Mar 2025); upper slabs cost much more.
-  * Rule of thumb: ~₹5–10/kWh all-in for homes; heavy users in high-tariff states pay the top slab rate on their extra kWh.
+  * Maharashtra (MSEDCL, FY2026-27, MERC Case 75/2025): energy ₹3.96 / 10.80 / 15.03 / 17.53 per kWh (0–100 / 101–300 / 301–500 / >500 units) + ₹1.60 wheeling + FAC ₹0.20–0.60 + 16% duty; a typical 101–300-unit home pays ≈₹14.9/kWh on extra units (field test, Dec 2026; *verify*).
+  * Rule of thumb: ≈₹5–15/kWh all-in. A PC's extra kWh is billed at the household's **marginal** slab, not the average: use that.
 * National average supply 22.6 h/day rural, 23.4 h/day urban (2025): suggest an inverter/UPS mainly for rural or outage-prone areas.
 
 ## Network & Registration (compare-hp)

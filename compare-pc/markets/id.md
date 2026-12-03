@@ -5,12 +5,13 @@ Shared by `compare-pc` and `compare-hp`. Facts marked *verify* or "(as of …)" 
 ## Format
 * **Currency & price format:** Rupiah in millions, `14 Jt`, `8,5 Jt` (comma decimal, max 1 decimal). Below 1 Jt use `750 Rb`. Exact figures use dot thousands and comma decimal: `Rp1.444,70`.
 * **Value unit:** points per 1 million Rupiah (`Skor ÷ Harga Jt`).
-* **Estimate marker:** `(~14 Jt [Estimasi])`.
+* **Estimate marker:** `(≈14 Jt [Estimasi])`.
 
 ## Price Sources
 * **New (online):** Shopee (~54% of 2025 e-commerce GMV), Tokopedia + TikTok Shop (~38% combined; Tokopedia still runs as its own platform, confirmed Feb 2026), Lazada (~6%), Blibli (~3%) (as of May 2026). Prefer brand "Official Store"/Mall listings. **Bukalapak stopped selling physical goods in Feb 2025: do not use.**
 * **New (offline):** brand stores and authorised retailers. Jakarta hubs are Harco Mangga Dua (computers/gadgets) and ITC Roxy Mas (phones), with footfall reported down in 2023. Hi-Tech Mall Surabaya is being turned into a youth creative hub (2026) and has few electronics traders left, so it is not a price reference.
-* **Used:** Tokopedia/Shopee used listings (with escrow), OLX (active Handphone/Komputer categories, no escrow), Facebook Marketplace and buy-sell groups (common, but the highest scam risk). Kaskus FJB activity is *not verified*: use it only as a secondary signal.
+* **Used:** Carousell ID (C2C, optional safe-pay), certified used stores with warranty and branches (e.g. Maujual, Jagofon), Tokopedia/Shopee used listings (with escrow), OLX (active Handphone/Komputer categories, no escrow), Facebook Marketplace and buy-sell groups (common, but the highest scam risk). Kaskus FJB activity is *not verified*: use it only as a secondary signal.
+* **Cross-border refurbishers** (stores shipping from abroad): treat as **Inter – IMEI Tidak Jelas/Tidak Terdaftar** until the seller documents Bea Cukai registration, and add import duty/tax to the price as `[Estimasi]` (field test, Dec 2026; *verify*).
 * Distinguish **resmi** (official), **inter** (international/grey import), **BM** (black market, unregistered IMEI) and **bekas** (used) prices.
 
 ## Electricity (compare-pc)
@@ -42,10 +43,12 @@ Shared by `compare-pc` and `compare-hp`. Facts marked *verify* or "(as of …)" 
   * The **USD 500 FOB** personal-goods exemption applies only if you register before leaving arrivals. You can still register at any Bea Cukai office within 60 days, but without the exemption.
   * Above the exemption (PMK 34/2025, from Jun 2025): import duty 10% on the value above USD 500, plus PPN and PPh 22 (reported as 12% and 5%; *verify*).
   * Used phones bought inside Indonesia can't be registered.
+  * **Shipments (barang kiriman):** duty/tax is charged on delivery and the IMEI must be registered; an overseas storefront price is not the landed cost (field test, Dec 2026; *verify*).
   * A Bea Cukai status reading "Data IMEI Telah Berhasil Dikirim ke Database CEIR" means the IMEI is permanently registered.
 * **How to check:**
   * Kemenperin's public check (imei.kemenperin.go.id) closed in Sep 2025, and the domain did not resolve on 3 Dec 2026.
-  * Use Bea Cukai's IMEI page [beacukai.go.id/imei](https://www.beacukai.go.id/imei) ("Cek status IMEI Anda di sini!"). It links to the register/check form `old.beacukai.go.id/websitenewV2/register-imei.html` (as of Dec 2026, *verify*).
+  * Bea Cukai's IMEI page [beacukai.go.id/imei](https://www.beacukai.go.id/imei) ("Cek status IMEI Anda di sini!") only covers phones registered via the **baggage/shipment** route (Inter – IMEI Terdaftar). It links to the register/check form `old.beacukai.go.id/websitenewV2/register-imei.html` (as of Dec 2026, *verify*).
+  * **Resmi ID** units will not appear there and have no public checker: verify with the official distributor's box/receipt (e.g. iBox, SEIN) plus the SIM test below. An empty Bea Cukai result does not mean a Resmi unit is unregistered.
   * Practical test: put in a local SIM and confirm you get signal and data.
   * Help: Bravo Bea Cukai, 1500225.
 
