@@ -90,7 +90,7 @@ cp -r ai-skills/compare-pc ai-skills/compare-hp ~/.claude/skills/
 
 Habis itu tinggal panggil `/compare-pc` atau `/compare-hp`.
 
-**Claude.ai.** Download folder skill-nya, zip, terus upload di **Settings → Skills**.
+**Claude.ai.** Download zip yang udah jadi di [`dist/`](./dist/) (`compare-pc.zip` atau `compare-hp.zip`), terus upload di **Settings → Skills**.
 
 ### Tips
 
@@ -114,6 +114,32 @@ Skill ini dibikin buat pasar Indonesia, tapi sekarang juga paham pasar bekas di 
 | Filipina | Openline vs locked, blokir IMEI HP curian dari NTC, tarif Meralco |
 
 Contoh hasil di negara-negara itu ada di [README versi English](./README.md). Negara lain tetap bisa, pakai profil generik.
+
+## Ada juga: presentasi dan dokumentasi satu file HTML
+
+Empat skill tambahan, buat "worth it" versi lain: slide dan manual yang bisa dikirim sebagai satu file. Font, gambar, dan skripnya ada di dalam, jadi bisa dibuka offline di browser apa aja.
+
+| Skill | Buat apa |
+|---|---|
+| [`create-html-presentation`](./create-html-presentation/SKILL.md) | Presentasi topik apa aja, dari catatan atau file kalian |
+| [`create-documentation`](./create-documentation/SKILL.md) | Manual user dan manual maintainer buat app atau script di folder itu, ditulis dari kodenya |
+| [`create-demo`](./create-demo/SKILL.md) | Presentasi demo singkat yang "menjual" fungsi fiturnya, plus mode demo live |
+| [`create-demo-from-docs`](./create-demo-from-docs/SKILL.md) | Presentasi teknis lengkap dari dokumentasi (kalau belum ada dokumentasinya, dibikinin dulu) |
+
+Tiap presentasi udah ada kamera bulat (C), pena plus undo (P), catatan pembicara dan timer (N), ikhtisar slide (O), dan mode demo (D) yang nampilin app kalian di dalam slide, kamera dan pena tetap jalan. Slide panjang tinggal di-scroll. Dokumentasinya punya sidebar, pencarian (Ctrl K), tema gelap, dan cetak. Habis jadi, skill yang buat proyek bakal nanya mau dipasang ke app-nya atau nggak: halaman plus menu buat web app, perintah `docs` atau pilihan menu buat CLI dan script, menu Help buat app desktop. Perubahannya dibikin di branch baru plus pull request.
+
+Contoh hasilnya: [dokumentasi](./docs/html/documentation.html) dan [presentasi](./docs/html/presentation.html) skill ini dibikin pakai skill ini sendiri (download filenya, buka di browser).
+
+**Claude Code:**
+
+```bash
+git clone https://github.com/hilmifuadi/ai-skills.git
+cp -r ai-skills/create-html-presentation ai-skills/create-documentation ai-skills/create-demo ai-skills/create-demo-from-docs ~/.claude/skills/
+```
+
+Habis itu panggil `/create-documentation` di dalam proyek, atau `/create-html-presentation` di mana aja. Cuma butuh Python 3.8+.
+
+**Claude.ai:** nyalain code execution di **Settings → Capabilities**, terus upload zip dari [`dist/`](./dist/) di **Settings → Skills**. Tiap zip udah bawa mesinnya sendiri, jadi boleh upload yang dibutuhin aja. Di chat nggak ada repo, jadi kirim bahannya (README, catatan, screenshot), nanti HTML-nya bisa didownload.
 
 ## Terakhir
 

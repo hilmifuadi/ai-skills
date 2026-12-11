@@ -1,1 +1,3 @@
 bahan/
+__pycache__/
+*.pyc

@@ -140,7 +140,7 @@ cp -r ai-skills/compare-pc ai-skills/compare-hp ~/.claude/skills/
 
 Then type `/compare-pc` or `/compare-hp`.
 
-**Claude.ai.** Download the skill folder, zip it, and upload it in **Settings → Skills**.
+**Claude.ai.** Download the ready-made zip from [`dist/`](./dist/) (`compare-pc.zip` or `compare-hp.zip`) and upload it in **Settings → Skills**.
 
 ### Tips
 
@@ -154,6 +154,32 @@ Then type `/compare-pc` or `/compare-hp`.
 ## Your country isn't on the list?
 
 It still works. It falls back to a generic profile and figures out your local marketplaces and tariffs by itself. If you know your market well, a profile is one markdown file in [`compare-hp/markets/`](./compare-hp/markets/) and [`compare-pc/markets/`](./compare-pc/markets/). PRs are very welcome.
+
+## Also here: presentations and docs as one HTML file
+
+Four more skills, for a different kind of "worth it": slides and manuals you can send as a single file. Fonts, images and scripts are inside, so it opens offline in any browser.
+
+| Skill | For |
+|---|---|
+| [`create-html-presentation`](./create-html-presentation/SKILL.md) | Slides about any topic, from your notes or files |
+| [`create-documentation`](./create-documentation/SKILL.md) | A user manual and a maintainer manual for the app or script in the current folder, built from the code |
+| [`create-demo`](./create-demo/SKILL.md) | A short demo of your app that sells what the features do, with live demo mode |
+| [`create-demo-from-docs`](./create-demo-from-docs/SKILL.md) | A complete technical deck from the docs (writes the docs first if there are none) |
+
+Every presentation comes with a round camera frame (C), a pen with undo (P), speaker notes and a timer (N), a slide overview (O), and demo mode (D) that shows your running app inside the slides while the camera and pen keep working. Long slides scroll. The docs get a sidebar, search (Ctrl K), a dark theme and print. After building, the project skills offer to add the file to your app: a page and menu item for web apps, a `docs` command or menu entry for CLIs and scripts, a Help menu item for desktop apps. That change goes on a branch with a pull request.
+
+See them in action: the [documentation](./docs/html/documentation.html) and the [presentation](./docs/html/presentation.html) of these skills were made by the skills themselves (download the file and open it in your browser).
+
+**Claude Code:**
+
+```bash
+git clone https://github.com/hilmifuadi/ai-skills.git
+cp -r ai-skills/create-html-presentation ai-skills/create-documentation ai-skills/create-demo ai-skills/create-demo-from-docs ~/.claude/skills/
+```
+
+Then type `/create-documentation` inside a project, or `/create-html-presentation` anywhere. Needs Python 3.8+, nothing else.
+
+**Claude.ai:** turn on code execution in **Settings → Capabilities**, then upload the zips from [`dist/`](./dist/) in **Settings → Skills**. Each zip carries its own copy of the engine, so you can upload just the ones you want. In chat there is no repository, so you upload your material (README, notes, screenshots) and download the HTML.
 
 ## One last thing
 
