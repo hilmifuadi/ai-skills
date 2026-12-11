@@ -192,7 +192,7 @@ deck.md or docs.md -> mdlite.py: Markdown to HTML -> htmlkit.py: slides, pages, 
 |---|---|
 | `mdlite.py` | Small Markdown dialect: blocks, inline formatting, `:::` directives, front matter |
 | `htmlkit.py` | CLI. Builds decks and docs, embeds assets and fonts, checks style and secrets, serves files |
-| `deck.css`, `deck.js`, `deck_chrome.html` | Presentation look and presenter tools |
+| `deck.css`, `deck.js`, `deck_chrome.tpl` | Presentation look and presenter tools |
 | `docs.css`, `docs.js` | Documentation layout, routing, search |
 | `strings.json` | Interface text in English and Indonesian |
 | `fonts/` | Space Grotesk, Inter, JetBrains Mono, Instrument Serif (SIL OFL 1.1) |

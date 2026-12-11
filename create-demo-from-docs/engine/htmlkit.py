@@ -492,7 +492,7 @@ def build_deck(src, out=None):
     cfg = {'id': deck_id(meta, title_plain), 'title': title_plain, 'demo': demo_url, 'demoPath': str(meta.get('demo_path') or '/'),
            'demoOn': demo_on, 'home': meta.get('home', None),
            'T': {k: v for k, v in T.items() if isinstance(v, str)}}
-    chrome = fill(read('deck_chrome.html'), T)
+    chrome = fill(read('deck_chrome.tpl'), T)
     theme = 'night' if str(meta.get('theme', '')).lower() in ('night', 'dark') else 'paper'
     page = f'''<!doctype html>
 <html lang="{md.esc(lang)}" data-theme="{theme}">
