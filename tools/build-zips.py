@@ -23,8 +23,8 @@ def main():
         if not (d / 'SKILL.md').exists():
             continue
         out = dist / f'{skill}.zip'
-        files = sorted(p for p in d.rglob('*') if p.is_file() and not any(s in p.parts for s in SKIP)
-                       and not p.name.endswith(('.pyc', '.html')))
+        files = sorted((p for p in d.rglob('*') if p.is_file() and not any(s in p.parts for s in SKIP)
+                       and not p.name.endswith(('.pyc', '.html'))), key=lambda p: p.as_posix())  # same order on every OS
         with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
             for p in files:
                 info = zipfile.ZipInfo(str(p.relative_to(ROOT)).replace('\\', '/'), date_time=(2026, 1, 1, 0, 0, 0))
