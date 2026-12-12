@@ -622,7 +622,7 @@ def build_docs(src, out=None):
         # search entries: page intro + each section
         chunks = re.split(r'(?=<h[234] id="[^"]+" class="sec">)', p['html'])
         for ch in chunks:
-            hm = re.match(r'<h[234] id="([^"]+)" class="sec">(.*?)<a class="hl"', ch, re.S)
+            hm = re.match(r'<h[234] id="([^"]+)" class="sec">(.*?)<a class="hl"[^>]*>#</a></h[234]>', ch, re.S)
             if hm:
                 sid, st = hm.group(1), md.plain(hm.group(2))
                 body_txt = md.plain(ch[hm.end():])
